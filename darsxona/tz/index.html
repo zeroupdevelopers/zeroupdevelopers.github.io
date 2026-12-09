@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Darsxona — texnik topshiriq</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#10131A;--bg2:#161B26;--card:#1C2230;--line:#283044;--fg:#F3F0E8;--mut:#9AA3B2;--soft:#C9CFD9;--acc:#F5B83D;--ink:#141821;--blue:#8FA9FF;--ok:#5FD39A;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--soft);font:16px/1.65 Inter,system-ui,'Segoe UI',Arial,sans-serif}
+h1,h2,h3{font-family:Unbounded,'Arial Black',Arial,sans-serif;color:var(--fg);margin:0;letter-spacing:-.01em;text-wrap:balance}
+a{color:var(--acc)}
+.layout{display:grid;grid-template-columns:260px minmax(0,1fr);max-width:1240px;margin:0 auto;gap:48px;padding:48px max(16px,env(safe-area-inset-right,0px)) 80px max(16px,env(safe-area-inset-left,0px))}
+.toc{position:sticky;top:24px;align-self:start;display:flex;flex-direction:column;gap:2px;font-size:14px}
+.toc b{font-family:Unbounded,Arial,sans-serif;color:var(--fg);font-size:15px;margin-bottom:12px}
+.toc a{color:var(--mut);text-decoration:none;padding:6px 10px;border-radius:8px}
+.toc a:hover{background:var(--card);color:var(--fg)}
+main{min-width:0;max-width:860px}
+.hero{border-bottom:1px solid var(--line);padding-bottom:32px;margin-bottom:8px}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--acc);margin:0 0 14px}
+.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.1}
+.hero p{font-size:18px;margin:16px 0 0;max-width:680px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.chip{font-size:13px;padding:4px 12px;border-radius:20px;border:1px solid var(--line);color:var(--mut)}
+section{padding-top:44px}
+section h2{font-size:22px;margin-bottom:16px;display:flex;gap:12px;align-items:baseline}
+section h2 span{color:var(--acc);font-size:15px}
+h3{font-size:16px;margin:28px 0 10px}
+p{margin:0 0 12px}
+ul{margin:0 0 12px;padding-left:22px}
+li{margin:4px 0}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:14px 0}
+.box.acc{border-color:#4A3D1C;background:linear-gradient(120deg,#2A2414,var(--card) 70%)}
+.tw{overflow-x:auto;margin:12px 0 18px;border:1px solid var(--line);border-radius:14px}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+.tw.wide table{min-width:560px}
+@media (max-width:520px){th,td{padding:9px 10px}td:first-child{white-space:normal}}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--bg2);color:var(--fg);font-weight:600}
+tr:last-child td{border-bottom:0}
+td:first-child{white-space:nowrap;color:var(--mut);font-variant-numeric:tabular-nums}
+.p{display:inline-block;font-size:12px;font-weight:600;padding:2px 9px;border-radius:20px;white-space:nowrap}
+.mvp{background:var(--acc);color:var(--ink)}
+.b2{background:var(--blue);color:#10131A}
+.b3{border:1px solid var(--line);color:var(--mut)}
+.yes{color:var(--ok);font-weight:600}
+.no{color:var(--mut)}
+.q{counter-reset:q;list-style:none;padding:0}
+.q li{counter-increment:q;position:relative;padding:12px 14px 12px 52px;background:var(--card);border:1px solid var(--line);border-radius:12px;margin:8px 0}
+.q li::before{content:counter(q);position:absolute;left:14px;top:11px;width:26px;height:26px;border-radius:50%;background:var(--acc);color:var(--ink);font:600 13px/26px Unbounded,Arial,sans-serif;text-align:center}
+footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-size:14px;color:var(--mut)}
+@media (max-width:900px){.layout{grid-template-columns:minmax(0,1fr);gap:24px;padding-top:28px}.toc{position:static;flex-direction:row;flex-wrap:wrap;gap:6px}.toc b{width:100%;margin:0}.toc a{border:1px solid var(--line);font-size:13px;padding:4px 10px}}
+@media print{body{background:#fff;color:#222}.toc{display:none}.layout{display:block}h1,h2,h3{color:#111}.box,.q li,th{background:#f5f5f5!important;border-color:#ddd}}
+</style>
+</head>
+<body>
+<div class="layout">
+<nav class="toc" aria-label="Mundarija">
+<b>Mundarija</b>
+<a href="#maqsad">1. Maqsad</a>
+<a href="#rollar">2. Rollar</a>
+<a href="#funksiyalar">3. Funksiyalar</a>
+<a href="#bildirish">4. Bildirishnomalar</a>
+<a href="#nofunk">5. Sifat talablari</a>
+<a href="#texno">6. Texnologiyalar</a>
+<a href="#ekranlar">7. Ekranlar</a>
+<a href="#bosqich">8. Bosqichlar</a>
+<a href="#qabul">9. Qabul qilish</a>
+<a href="#savollar">10. Ochiq savollar</a>
+</nav>
+
+<main>
+<header class="hero">
+<p class="eyebrow">Texnik topshiriq · 1-versiya</p>
+<h1>Darsxona: ustoz uchun onlayn maktab</h1>
+<p>Ustoz o’z o’quvchilarini guruhlaydigan, onlayn dars o’tadigan, video darslik joylaydigan, mock test va vazifa beradigan hamda o’quvchilar bilan chatda gaplashadigan veb-ilova.</p>
+<div class="meta"><span class="chip">Sana: 09.12.2026</span><span class="chip">Ishchi nom: Darsxona</span><span class="chip">Prototip: zeroup.uz/darsxona</span></div>
+</header>
+
+<section id="maqsad">
+<h2><span>01</span>Maqsad va chegaralar</h2>
+<p>Hozir ustozning ishi Telegram guruhlari, Zoom havolalari va qog’oz testlar orasida tarqalgan. Platforma shularning hammasini bitta joyga yig’adi.</p>
+<div class="box acc">
+<p><b>Asosiy natija:</b> ustoz darsga tayyorlanish, test tekshirish va vazifa yig’ishga ketadigan vaqtni qisqartiradi; o’quvchi o’tkazib yuborgan darsini qayta ko’ra oladi; ustoz kim orqada qolayotganini bir qarashda ko’radi.</p>
+</div>
+<h3>Loyihaga kiradi</h3>
+<ul><li>Bitta ustoz (yoki kichik o’quv markazi) uchun yopiq platforma: begona odam ro’yxatdan o’tib kira olmaydi, faqat taklif bilan.</li>
+<li>Telefon, planshet va kompyuterda brauzer orqali ishlaydigan ilova (PWA), telefon ekraniga o’rnatiladi.</li>
+<li>Admin (ustoz) va o’quvchi kabinetlari.</li></ul>
+<h3>Loyihaga kirmaydi (1-versiyada)</h3>
+<ul><li>Play Market va App Store uchun alohida ilova.</li>
+<li>Ochiq kurslar do’koni (begona odamlarga kurs sotish).</li>
+<li>Bir nechta mustaqil o’quv markazlari bitta tizimda.</li></ul>
+</section>
+
+<section id="rollar">
+<h2><span>02</span>Foydalanuvchi rollari</h2>
+<div class="tw wide"><table>
+<tr><th>Imkoniyat</th><th>Ustoz (admin)</th><th>Yordamchi</th><th>O’quvchi</th><th>Ota-ona</th></tr>
+<tr><td>Guruh ochish, o’chirish</td><td class="yes">Ha</td><td class="no">Yo’q</td><td class="no">Yo’q</td><td class="no">Yo’q</td></tr>
+<tr><td>O’quvchi qo’shish, chiqarish</td><td class="yes">Ha</td><td class="yes">Ha</td><td class="no">Yo’q</td><td class="no">Yo’q</td></tr>
+<tr><td>Jonli dars o’tish</td><td class="yes">Ha</td><td class="yes">Ha</td><td>Qatnashadi</td><td class="no">Yo’q</td></tr>
+<tr><td>Video va test joylash</td><td class="yes">Ha</td><td class="yes">Ha</td><td class="no">Yo’q</td><td class="no">Yo’q</td></tr>
+<tr><td>Vazifa berish, baholash</td><td class="yes">Ha</td><td class="yes">Ha</td><td>Topshiradi</td><td>Ko’radi</td></tr>
+<tr><td>Chat</td><td class="yes">Hammasi</td><td>O’z guruhlari</td><td>O’z guruhi va ustoz</td><td>Ustoz bilan</td></tr>
+<tr><td>Hisobotlar</td><td class="yes">Hammasi</td><td>O’z guruhlari</td><td>O’ziniki</td><td>Farzandiniki</td></tr>
+</table></div>
+<p>Yordamchi ustoz va ota-ona roli 2-bosqichda qo’shiladi. 1-bosqichda faqat ustoz va o’quvchi.</p>
+</section>
+
+<section id="funksiyalar">
+<h2><span>03</span>Funksional talablar</h2>
+<p>Har talabning raqami bor, qabul qilishda shu raqamlar bo’yicha tekshiriladi. Ustuvorlik: <span class="p mvp">MVP</span> birinchi versiyada albatta bo’ladi, <span class="p b2">2-bosqich</span> keyin qo’shiladi, <span class="p b3">Ixtiyoriy</span> kelishuv bo’yicha.</p>
+
+<h3>3.1. Kirish va profil</h3>
+<div class="tw"><table>
+<tr><th>№</th><th>Talab</th><th>Ustuvorlik</th></tr>
+<tr><td>A-1</td><td>Telefon raqam va SMS kod bilan kirish. Parol yo’q.</td><td><span class="p mvp">MVP</span></td></tr>
+<tr><td>A-2</td><td>Telegram orqali bir bosishda kirish.</td><td><span class="p b2">2-bosqich</span></td></tr>
+<tr><td>A-3</td><td>O’quvchi faqat taklif havolasi yoki guruh kodi bilan ro’yxatdan o’tadi; ustoz tasdiqlaydi yoki avtomatik qabul qilinadi (sozlama).</td><td><span class="p mvp">MVP</span></td></tr>
+<tr><td>A-4</td><td>Profil: ism, familiya, rasm, telefon, tug’ilgan yil, ota-ona telefoni.</td><td><span class="p mvp">MVP</span></td></tr>
+<tr><td>A-5</td><td>Bitta akkaunt bir vaqtda 2 tadan ortiq qurilmada ochilmaydi (akkauntni bo’lishib ishlatishga qarshi).</td><td><span class="p b2">2-bosqich</span></td></tr>
+</table></div>
+
+<h3>3.2. Guruhlar</h3>
+<div class="tw"><table>
+<tr><th>№</th><th>Talab</th><th>Ustuvorlik</th></tr>
+<tr><td>G-1</td><td>Guruh ochish: nomi, daraja, tavsif, dars kunlari va soati, boshlanish sanasi, maksimal o’quvchi soni.</td><td><span class="p mvp">MVP</span></td></tr>
+<tr><td>G-2</td><td>Har guruhning taklif havolasi va 6 xonali kodi; havolani qayta yaratish (eskisi ishlamay qoladi).</td><td><span class="p mvp">MVP</span></td></tr>
+<tr><td>G-3</td><td>O’quvchini guruhga qo’shish, chiqarish, boshqa guruhga ko’chirish. Bitta o’quvchi bir nechta guruhda bo’lishi mumkin.</td><td><span class="p mvp">MVP</span></td></tr>
+<tr><td>G-4</td><td>Guruh sahifasi: jadval, o’quvchilar ro’yxati, darslar, videolar, testlar, vazifalar va chat bitta joyda.</td><td><span class="p mvp">MVP</span></td></tr>
+<tr><td>G-5</td><td>Tugagan guruhni arxivlash: ma’lumotlar saqlanadi, yangi ish berilmaydi.</td><td><span class="p b2">2-bosqich</span></td></tr>
+</table></div>
+
+<h3>3.3. Onlayn (jonli) darslar</h3>
+<div class="tw"><table>
+<tr><th>№</th><th>Talab</th><th>Ustuvorlik</th></tr>
+<tr><td>L-1</td><td>Jadval asosida dars avtomatik paydo bo’ladi; ustoz “Darsni boshlash” tugmasini bosadi, o’quvchilarga bildirishnoma boradi.</td><td><span class="p mvp">MVP</span></td></tr>
+<tr><td>L-2</td><td>Video va ovoz, ustozning ekran ulashishi, dars ichidagi chat, “qo’l ko’tarish”.</td><td><span class="p mvp">MVP</span></td></tr>
+<tr><td>L-3</td><td>Ustoz o’quvchining mikrofonini o’chira oladi, darsdan chiqara oladi.</td><td><span class="p mvp">MVP</span></td></tr>
+<tr><td>L-4</td><td>Dars avtomatik yozib olinadi va tugagach guruhning video darsliklariga qo’shiladi.</td><td><span class="p mvp">MVP</span></td></tr>
+<tr><td>L-5</td><td>Davomat avtomatik: kim qachon kirdi, qancha vaqt qatnashdi.</td><td><span class="p mvp">MVP</span></td></tr>
+<tr><td>L-6</td><td>Sekin internetda faqat ovoz rejimi.</td><td><span class="p mvp">MVP</span></td></tr>
+<tr><td>L-7</td><td>Interaktiv doska (yozish, chizish).</td><td><span class="p b2">2-bosqich</span></td></tr>
+<tr><td>L-8</td><td>Dars ichida tezkor so’rovnoma (1–2 savol).</td><td><span class="p b3">Ixtiyoriy</span></td></tr>
+</table></div>
+<p>Bitta darsda 30 tagacha o’quvchi bir vaqtda qatnasha olishi kerak.</p>
+
+<h3>3.4. Video darsliklar va materiallar</h3>
+<div class="tw"><table>
+<tr><th>№</th><th>Talab</th><th>Ustuvorlik</th></tr>
+<tr><td>V-1</td><td>Video yuklash (MP4, MOV; bitta fayl 4 GB gacha), nom, tavsif, mavzu, qaysi guruhlarga ochiqligi.</td><td><span class="p mvp">MVP</span></td></tr>
+<tr><td>V-2</td><td>Videolar mavzular (papkalar) bo’yicha tartiblanadi, tartibini surib o’zgartirish mumkin.</td><td><span class="p mvp">MVP</span></td></tr>
+<tr><td>V-3</td><td>Internet tezligiga qarab sifat o’zi tanlanadi (360p–1080p), tezlikni 0.5x–2x qilish.</td><td><span class="p mvp">MVP</span></td></tr>
+<tr><td>V-4</td><td>O’quvchi to’xtagan joyidan davom etadi; ustoz kim qaysi videoni necha foiz ko’rganini ko’radi.</td><td><span class="p mvp">MVP</span></td></tr>
+<tr><td>V-5</td><td>Videoni yuklab olib bo’lmaydi; ekranda o’quvchining ismi va telefoni xira suv belgisi bo’lib turadi.</td><td><span class="p mvp">MVP</span></td></tr>
+<tr><td>V-6</td><td>Videoga PDF, rasm, audio material biriktirish.</td><td><span class="p mvp">MVP</span></td></tr>
+<tr><td>V-7</td><td>Videoni sana bo’yicha ochish (masalan, faqat dushanbadan keyin ko’rinadi).</td><td><span class="p b2">2-bosqich</span></td></tr>
+<tr><td>V-8</td><td>Video ostida o’quvchi savoli, ustoz javobi.</td><td><span class="p b2">2-bosqich</span></td></tr>
+</table></div>
+
+<h3>3.5. Mock testlar</h3>
+<div class="tw"><table>
+<tr><th>№</th><th>Talab</th><th>Ustuvorlik</th></tr>
+<tr><td>T-1</td><td>Savol turlari: bitta javob, bir nechta javob, to’g’ri/noto’g’ri, qisqa javob (so’z yoki son), moslashtirish, insho (qo’lda baholanadi).</td><td><span class="p mvp">MVP</span></td></tr>
+<tr><td>T-2</td><td>Savolga rasm va audio qo’shish (tinglab tushunish testlari uchun).</td><td><span class="p mvp">MVP</span></td></tr>
+<tr><td>T-3</td><td>Savollar banki: mavzu va qiyinlik bo’yicha saqlanadi, testga bankdan tanlab yoki tasodifiy olinadi.</td><td><span class="p mvp">MVP</span></td></tr>
+<tr><td>T-4</td><td>Excel yoki Word fayldan savollarni ommaviy yuklash (tayyor shablon bo’yicha).</td><td><span class="p mvp">MVP</span></td></tr>
+<tr><td>T-5</td><td>Test sozlamalari: vaqt chegarasi, ochilish va yopilish vaqti, urinishlar soni, savol va javoblarni aralashtirish, bo’limlar.</td><td><span class="p mvp">MVP</span></td></tr>
+<tr><td>T-6</td><td>Avtomatik tekshirish; natija darhol yoki ustoz ruxsat bergandan keyin ko’rinadi (sozlama).</td><td><span class="p mvp">MVP</span></td></tr>
+<tr><td>T-7</td><td>Natija sahifasi: ball, foiz, bo’limlar bo’yicha natija, xato javoblar va to’g’ri javob izohi.</td><td><span class="p mvp">MVP</span></td></tr>
+<tr><td>T-8</td><td>Xato savollardan bir bosishda “xatolar ustida ishlash” vazifasi yaratish.</td><td><span class="p mvp">MVP</span></td></tr>
+<tr><td>T-9</td><td>Ustoz uchun tahlil: guruh reytingi, har savolni necha foiz to’g’ri yechgani, eng ko’p xato qilingan mavzular.</td><td><span class="p mvp">MVP</span></td></tr>
+<tr><td>T-10</td><td>Test vaqtida boshqa oynaga o’tishni qayd etish (ko’chirishga qarshi ogohlantirish).</td><td><span class="p b2">2-bosqich</span></td></tr>
+<tr><td>T-11</td><td>Natijani PDF sertifikat ko’rinishida yuklab olish.</td><td><span class="p b3">Ixtiyoriy</span></td></tr>
+</table></div>
+
+<h3>3.6. Vazifalar</h3>
+<div class="tw"><table>
+<tr><th>№</th><th>Talab</th><th>Ustuvorlik</th></tr>
+<tr><td>H-1</td><td>Vazifa berish: nomi, matni, fayl, muddati, maksimal ball; butun guruhga yoki tanlangan o’quvchilarga.</td><td><span class="p mvp">MVP</span></td></tr>
+<tr><td>H-2</td><td>O’quvchi matn, rasm (telefon kamerasidan), fayl yoki ovozli javob bilan topshiradi.</td><td><span class="p mvp">MVP</span></td></tr>
+<tr><td>H-3</td><td>Holatlar: berilgan → topshirilgan → tekshirilgan → qayta ishlashga qaytarilgan; muddatdan keyin topshirilsa “kechikdi” belgisi.</td><td><span class="p mvp">MVP</span></td></tr>
+<tr><td>H-4</td><td>Ustoz baho va izoh qo’yadi, rasm ustiga belgi chizib qaytaradi.</td><td><span class="p b2">2-bosqich</span></td></tr>
+<tr><td>H-5</td><td>Bajarilmagan ishni bir bosishda yangi vazifa qilib qayta yuborish.</td><td><span class="p mvp">MVP</span></td></tr>
+<tr><td>H-6</td><td>Muddatdan 24 soat va 2 soat oldin topshirmaganlarga avtomatik eslatma.</td><td><span class="p mvp">MVP</span></td></tr>
+</table></div>
+
+<h3>3.7. Chat</h3>
+<div class="tw"><table>
+<tr><th>№</th><th>Talab</th><th>Ustuvorlik</th></tr>
+<tr><td>C-1</td><td>Har guruhning umumiy chati va ustoz bilan shaxsiy chat. O’quvchilar o’zaro shaxsiy yozisha olmaydi (sozlama).</td><td><span class="p mvp">MVP</span></td></tr>
+<tr><td>C-2</td><td>Matn, rasm, fayl, ovozli xabar; “o’qildi” belgisi.</td><td><span class="p mvp">MVP</span></td></tr>
+<tr><td>C-3</td><td>E’lonlar kanali: faqat ustoz yozadi, xabarni tepaga qadash.</td><td><span class="p mvp">MVP</span></td></tr>
+<tr><td>C-4</td><td>Ustoz xabarni o’chira oladi, o’quvchiga chatda yozishni vaqtincha yopa oladi.</td><td><span class="p mvp">MVP</span></td></tr>
+<tr><td>C-5</td><td>Sokin vaqt: masalan 22:00–07:00 oralig’ida ustozga bildirishnoma kelmaydi.</td><td><span class="p b2">2-bosqich</span></td></tr>
+</table></div>
+
+<h3>3.8. Nazorat paneli va hisobotlar</h3>
+<div class="tw"><table>
+<tr><th>№</th><th>Talab</th><th>Ustuvorlik</th></tr>
+<tr><td>R-1</td><td>Bosh sahifa: bugungi darslar, tekshirilmagan vazifalar, orqada qolgan o’quvchilar.</td><td><span class="p mvp">MVP</span></td></tr>
+<tr><td>R-2</td><td>O’quvchi kartasi: davomat, test ballari grafigi, vazifalar, ko’rilgan videolar.</td><td><span class="p mvp">MVP</span></td></tr>
+<tr><td>R-3</td><td>Guruh hisoboti oy bo’yicha; Excel fayl qilib yuklab olish.</td><td><span class="p b2">2-bosqich</span></td></tr>
+<tr><td>R-4</td><td>Ota-ona kabineti yoki ota-onaga Telegram orqali haftalik hisobot.</td><td><span class="p b2">2-bosqich</span></td></tr>
+<tr><td>R-5</td><td>Guruh ichidagi reyting va yutuqlar (o’quvchini rag’batlantirish).</td><td><span class="p b3">Ixtiyoriy</span></td></tr>
+</table></div>
+
+<h3>3.9. To’lovlar</h3>
+<div class="tw"><table>
+<tr><th>№</th><th>Talab</th><th>Ustuvorlik</th></tr>
+<tr><td>P-1</td><td>Har o’quvchining oylik to’lovi holati: to’ladi, qarzdor; ustoz qo’lda belgilaydi.</td><td><span class="p b2">2-bosqich</span></td></tr>
+<tr><td>P-2</td><td>Click yoki Payme orqali onlayn to’lov, to’lamagan o’quvchiga materiallarni yopish (sozlama).</td><td><span class="p b3">Ixtiyoriy</span></td></tr>
+</table></div>
+</section>
+
+<section id="bildirish">
+<h2><span>04</span>Bildirishnomalar</h2>
+<div class="tw"><table>
+<tr><th>Hodisa</th><th>Kimga</th><th>Qayerga</th></tr>
+<tr><td>Jonli dars boshlandi</td><td>Guruh o’quvchilari</td><td>Telefon bildirishnomasi, Telegram bot</td></tr>
+<tr><td>Yangi vazifa, test yoki video</td><td>Guruh o’quvchilari</td><td>Bildirishnoma, Telegram bot</td></tr>
+<tr><td>Vazifa muddati yaqin</td><td>Topshirmagan o’quvchi</td><td>Bildirishnoma, Telegram bot</td></tr>
+<tr><td>Vazifa topshirildi, chatga xabar</td><td>Ustoz</td><td>Bildirishnoma</td></tr>
+<tr><td>Baho qo’yildi</td><td>O’quvchi (2-bosqichda ota-ona ham)</td><td>Bildirishnoma, Telegram bot</td></tr>
+</table></div>
+<p>Har foydalanuvchi qaysi bildirishnomalarni olishini o’zi sozlaydi. SMS faqat kirish kodi uchun ishlatiladi.</p>
+</section>
+
+<section id="nofunk">
+<h2><span>05</span>Sifat talablari</h2>
+<ul>
+<li><b>Qurilmalar:</b> telefon (Android 8+, iPhone iOS 16+), planshet, kompyuter; Chrome, Safari, Edge, Firefox brauzerlarining oxirgi 2 versiyasi. Avval telefon uchun loyihalanadi.</li>
+<li><b>Tezlik:</b> asosiy sahifalar 3G internetda 3 soniyadan tez ochiladi; video sekin internetda ham uzilmasdan o’ynaydi.</li>
+<li><b>Yuklama:</b> 500 tagacha ro’yxatdan o’tgan o’quvchi, 100 tagacha bir vaqtda faol foydalanuvchi.</li>
+<li><b>Til:</b> o’zbek (lotin) interfeys; rus tili 2-bosqichda.</li>
+<li><b>Xavfsizlik:</b> faqat HTTPS; har kim faqat o’ziga ruxsat berilgan ma’lumotni ko’radi (ma’lumotlar bazasi darajasida tekshiriladi); videolar himoyalangan havola orqali beriladi; kirish urinishlari cheklanadi.</li>
+<li><b>Ma’lumotlar:</b> har kuni avtomatik zaxira nusxa, 7 kun saqlanadi; o’quvchi ma’lumotlari O’zbekiston qonunchiligiga muvofiq saqlanadi.</li>
+<li><b>Ishonchlilik:</b> oyiga 99,5% ishlash vaqti; xatolar avtomatik qayd etiladi.</li>
+<li><b>Qulaylik:</b> yangi o’quvchi ko’rsatmasiz 5 daqiqada guruhga qo’shilib, birinchi videoni ochishi kerak.</li>
+</ul>
+</section>
+
+<section id="texno">
+<h2><span>06</span>Taklif etilgan texnologiyalar</h2>
+<div class="tw"><table>
+<tr><th>Qism</th><th>Yechim</th><th>Nima uchun</th></tr>
+<tr><td>Ilova</td><td>React (Next.js), PWA</td><td>Bitta kod barcha qurilmada, telefonga o’rnatiladi</td></tr>
+<tr><td>Ma’lumotlar bazasi, kirish, fayllar, chat</td><td>Supabase (PostgreSQL)</td><td>Tayyor kirish tizimi, real vaqtdagi chat, ruxsatlar bazada</td></tr>
+<tr><td>Video darsliklar</td><td>Bunny Stream yoki Cloudflare Stream</td><td>Sifatni moslashtirish, himoyalangan havola, arzon trafik</td></tr>
+<tr><td>Jonli darslar</td><td>LiveKit Cloud (yoki o’z serverida Jitsi)</td><td>Video, ekran ulashish, yozib olish, sekin internetga moslashadi</td></tr>
+<tr><td>SMS</td><td>Eskiz.uz</td><td>O’zbekiston raqamlariga ishonchli yetkazish</td></tr>
+<tr><td>Bildirishnomalar</td><td>Web Push + Telegram bot</td><td>O’zbekistonda Telegram hamma telefonda bor</td></tr>
+<tr><td>Hosting</td><td>Vercel yoki o’z serveri</td><td>Tez ochilish, avtomatik yangilanish</td></tr>
+</table></div>
+<p>Oylik xizmat xarajatlari (video saqlash, jonli dars daqiqalari, SMS) o’quvchilar soni va dars hajmiga bog’liq; aniq hisob 10-bo’limdagi savollarga javobdan keyin beriladi.</p>
+</section>
+
+<section id="ekranlar">
+<h2><span>07</span>Ekranlar ro’yxati</h2>
+<div class="tw"><table>
+<tr><th>Ustoz</th><th>O’quvchi</th></tr>
+<tr><td>Kirish</td><td>Kirish / taklif orqali ro’yxatdan o’tish</td></tr>
+<tr><td>Bosh sahifa (bugun, orqada qolganlar)</td><td>Bosh sahifa (bugungi dars, yaqin vazifalar)</td></tr>
+<tr><td>Guruhlar ro’yxati, guruh sahifasi</td><td>Mening guruhim</td></tr>
+<tr><td>Jadval, jonli dars oynasi</td><td>Jadval, jonli darsga kirish</td></tr>
+<tr><td>Video darsliklar, video yuklash</td><td>Video darsliklar, pleyer</td></tr>
+<tr><td>Testlar, test tuzish, savollar banki, natijalar tahlili</td><td>Testni yechish, natija</td></tr>
+<tr><td>Vazifalar (berilgan, topshirilgan, tekshirilgan)</td><td>Vazifalarim, topshirish</td></tr>
+<tr><td>Chat, e’lonlar</td><td>Chat, e’lonlar</td></tr>
+<tr><td>O’quvchi kartasi, hisobotlar</td><td>Mening natijalarim</td></tr>
+<tr><td>Sozlamalar</td><td>Profil va bildirishnoma sozlamalari</td></tr>
+</table></div>
+<p>Ekranlarning homaki ko’rinishi: <a href="https://zeroup.uz/darsxona/">zeroup.uz/darsxona</a>.</p>
+</section>
+
+<section id="bosqich">
+<h2><span>08</span>Ishlab chiqish bosqichlari</h2>
+<div class="tw"><table>
+<tr><th>Bosqich</th><th>Nima tayyor bo’ladi</th><th>Natija</th></tr>
+<tr><td>0. Dizayn</td><td>Barcha ekranlarning yakuniy dizayni, ustoz tasdiqlaydi</td><td>Tasdiqlangan maket</td></tr>
+<tr><td>1. Asos</td><td>Kirish, guruhlar, vazifalar, chat, bosh sahifa (A, G, H, C, R-1)</td><td>Ustoz o’quvchilarni platformaga ko’chira boshlaydi</td></tr>
+<tr><td>2. Kontent</td><td>Video darsliklar va mock testlar (V, T)</td><td>Darsliklar va testlar platformada</td></tr>
+<tr><td>3. Jonli dars</td><td>Onlayn darslar, yozib olish, davomat, nazorat paneli (L, R-2)</td><td>Zoom va Telegram kerak bo’lmaydi</td></tr>
+<tr><td>4. Sinov</td><td>Bitta haqiqiy guruhda 2 hafta sinov, xatolarni tuzatish</td><td>Barcha guruhlarga ochiladi</td></tr>
+<tr><td>5. Kengaytirish</td><td>2-bosqich talablari: ota-ona, to’lovlar, rus tili va boshqalar</td><td>Kelishuv bo’yicha</td></tr>
+</table></div>
+</section>
+
+<section id="qabul">
+<h2><span>09</span>Qabul qilish shartlari</h2>
+<ul>
+<li>Har bosqich oxirida ustoz shu bosqichdagi talablarni raqami bo’yicha tekshiradi; har biri “ishlaydi” yoki “tuzatish kerak” deb belgilanadi.</li>
+<li>Talab haqiqiy telefonda (Android va iPhone) va kompyuterda tekshiriladi.</li>
+<li>Topilgan xatolar 3 ish kunida tuzatiladi; ilova ishlamay qoladigan xatolar 24 soatda.</li>
+<li>Bosqich ustoz yozma tasdiqlagandan keyin yopiladi.</li>
+<li>Ishga tushgandan keyin [__] oy bepul texnik qo’llab-quvvatlash.</li>
+</ul>
+</section>
+
+<section id="savollar">
+<h2><span>10</span>Ustozdan aniqlashtiriladigan savollar</h2>
+<ol class="q">
+<li>Qaysi fan(lar) bo’yicha dars berasiz? Testlarda maxsus belgilar kerakmi (formula, arab yozuvi, nota va hokazo)?</li>
+<li>Hozir nechta guruh va nechta o’quvchi bor, bir yilda qanchaga yetishi kutiladi?</li>
+<li>Jonli dars odatda qancha davom etadi va haftasiga nechta bo’ladi?</li>
+<li>Siz bilan birga ishlaydigan yordamchi ustoz bormi?</li>
+<li>Ota-onalar uchun kabinet yoki hisobot 1-versiyada kerakmi?</li>
+<li>To’lovlarni platformada yuritish kerakmi yoki hozircha alohida qolsinmi?</li>
+<li>Mock testlar qaysi formatga o’xshash bo’lishi kerak (IELTS, DTM, SAT, o’zingizniki)?</li>
+<li>Platforma nomi va domen manzili qanday bo’ladi? Logotip bormi?</li>
+<li>Rus tilidagi interfeys kerakmi?</li>
+<li>Hozir Telegramdagi materiallar (videolar, testlar) platformaga ko’chiriladimi?</li>
+</ol>
+</section>
+
+<footer>Bu hujjat taqdimot va homaki prototip asosida tayyorlangan birinchi versiya. Savollarga javoblardan keyin aniqlashtiriladi va narx hamda muddat qo’shiladi.</footer>
+</main>
+</div>
+</body>
+</html>
