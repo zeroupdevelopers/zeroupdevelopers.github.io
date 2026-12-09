@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Darsxona — taqdimot</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400..700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+<style>
+html,body{margin:0;height:100%;background:#07090D;overflow:hidden}
+#stage{position:fixed;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0}
+#stage>section{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden}
+#stage>section:not(.active){display:none}
+aside{display:none}
+.hud{position:fixed;right:16px;bottom:16px;display:flex;gap:8px;align-items:center;font:600 14px Inter,Arial,sans-serif;color:#C3CAD6;z-index:5}
+.hud button{background:rgba(28,34,48,.85);border:1px solid #283044;color:#F3F0E8;border-radius:10px;padding:8px 12px;font:inherit;cursor:pointer}
+.hud span{background:rgba(28,34,48,.85);border:1px solid #283044;border-radius:10px;padding:8px 12px}
+section { box-sizing: border-box; padding: 128px; background: #10131A; color: #F3F0E8; font-family: 'Inter', Arial, sans-serif; font-size: 28px; line-height: 1.4; display: flex; flex-direction: column; }
+section.alt { background: #161B26; }
+section.light { background: #F2EEE6; color: #141821; }
+section.accent { background: #F5B83D; color: #141821; }
+
+h1, h2, h3 { font-family: 'Unbounded', Arial, sans-serif; margin: 0; }
+h1 { font-size: 104px; font-weight: 600; line-height: 1.05; letter-spacing: -2px; }
+h2 { font-size: 60px; font-weight: 600; line-height: 1.12; letter-spacing: -1px; }
+h3 { font-size: 34px; font-weight: 600; line-height: 1.2; }
+p { margin: 0; font-size: 28px; line-height: 1.4; }
+
+.eyebrow { font-size: 24px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: #F5B83D; margin-bottom: 24px; }
+.light .eyebrow { color: #A3530A; }
+.accent .eyebrow { color: #141821; }
+.lead { font-size: 34px; line-height: 1.35; color: #B7BFCC; margin-top: 32px; }
+.light .lead { color: #4A5160; }
+
+/* cover */
+.glow { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+.cover { justify-content: space-between; }
+.cover .lead { max-width: 1240px; }
+.pills { display: flex; flex-wrap: wrap; gap: 16px; }
+.pill { font-size: 24px; font-weight: 500; padding: 12px 26px; border-radius: 40px; border: 2px solid #2C3447; background: #161B26; color: #D9DEE6; }
+.light .pill { background: #FBF9F4; border-color: #DDD6C8; color: #2A303C; }
+
+/* cards */
+.grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 32px; margin-top: 56px; }
+.card { background: #1C2230; border: 2px solid #283044; border-radius: 28px; padding: 36px; display: flex; flex-direction: column; gap: 16px; }
+.light .card { background: #FBF9F4; border-color: #DDD6C8; }
+.card .ico { width: 48px; height: 48px; color: #F5B83D; }
+.light .card .ico { color: #A3530A; }
+.card .desc { font-size: 28px; color: #B7BFCC; }
+.light .card .desc { color: #4A5160; }
+.bottomline { margin-top: auto; font-size: 34px; font-weight: 500; line-height: 1.35; max-width: 1400px; border-left: 6px solid #A3530A; padding-left: 32px; }
+
+/* split detail */
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; margin-top: 56px; align-items: start; }
+.split.wide { grid-template-columns: 620px 1fr; }
+.pts { display: flex; flex-direction: column; gap: 28px; }
+.pt { display: flex; gap: 20px; align-items: flex-start; }
+.pt .ck { width: 36px; height: 36px; color: #F5B83D; flex: none; margin-top: 2px; }
+.light .pt .ck { color: #A3530A; }
+.pt .tx { font-size: 28px; color: #DDE2EA; }
+.light .pt .tx { color: #2A303C; }
+.split .lead { margin-top: 0; margin-bottom: 40px; }
+
+/* mock panels */
+.panel { background: #1C2230; border: 2px solid #283044; border-radius: 28px; padding: 32px; display: flex; flex-direction: column; gap: 16px; box-shadow: 0 40px 100px rgba(0,0,0,0.35); }
+.light .panel { background: #FBF9F4; border-color: #DDD6C8; box-shadow: 0 30px 80px rgba(60,40,10,0.12); }
+.ptitle { font-family: 'Unbounded', Arial, sans-serif; font-size: 28px; font-weight: 600; margin-bottom: 4px; }
+.row { display: flex; justify-content: space-between; align-items: center; gap: 16px; background: #232A3A; border-radius: 18px; padding: 20px 24px; }
+.light .row { background: #EFEAE0; }
+.col { display: flex; flex-direction: column; gap: 4px; }
+.nm { font-size: 28px; font-weight: 600; }
+.meta { font-size: 24px; color: #9AA3B2; }
+.light .meta { color: #555C6A; }
+.tag { font-size: 24px; font-weight: 600; padding: 6px 18px; border-radius: 40px; background: #F5B83D; color: #141821; white-space: nowrap; }
+.tag.blue { background: #8FA9FF; color: #10131A; }
+.addrow { border: 2px dashed #3A4358; border-radius: 18px; padding: 18px 24px; font-size: 24px; color: #9AA3B2; }
+
+/* app window */
+.win { background: #1C2230; border: 2px solid #283044; border-radius: 28px; overflow: hidden; box-shadow: 0 40px 120px rgba(0,0,0,0.45); }
+.winbar { display: flex; gap: 10px; padding: 20px 24px; border-bottom: 2px solid #283044; }
+.dot { width: 14px; height: 14px; background: #3A4358; }
+.winbody { display: flex; }
+.side { width: 240px; padding: 24px 16px; display: flex; flex-direction: column; gap: 6px; border-right: 2px solid #283044; }
+.nav { font-size: 24px; color: #9AA3B2; padding: 10px 16px; border-radius: 12px; }
+.nav.on { background: #2A3244; color: #F3F0E8; font-weight: 600; }
+.wmain { flex: 1; padding: 28px 32px; display: flex; flex-direction: column; gap: 16px; }
+.wtitle { font-family: 'Unbounded', Arial, sans-serif; font-size: 34px; font-weight: 600; }
+
+/* video */
+.player { height: 220px; border-radius: 20px; background: #141821; display: flex; align-items: center; justify-content: center; }
+.play { width: 96px; height: 96px; color: #F5B83D; }
+.bar { height: 14px; background: #D9D2C3; border-radius: 8px; overflow: hidden; }
+.fill { height: 14px; background: #F5B83D; border-radius: 8px; }
+.dark-bar { background: #2A3244; }
+
+/* score */
+.score { display: flex; align-items: baseline; gap: 16px; }
+.big { font-family: 'Unbounded', Arial, sans-serif; font-size: 104px; font-weight: 600; line-height: 1.05; color: #F5B83D; }
+.of { font-size: 34px; color: #B7BFCC; }
+.secrow { display: flex; justify-content: space-between; }
+.secrow .lbl { font-size: 24px; color: #DDE2EA; }
+.secgroup { display: flex; flex-direction: column; gap: 8px; }
+
+/* chat */
+.bub { max-width: 560px; padding: 20px 26px; border-radius: 24px; font-size: 28px; }
+.bub.them { align-self: flex-start; background: #232A3A; color: #F3F0E8; }
+.bub.me { align-self: flex-end; background: #F5B83D; color: #141821; }
+.who { font-size: 24px; color: #9AA3B2; }
+.who.right { align-self: flex-end; }
+
+/* steps */
+.steps { display: flex; flex-direction: column; gap: 32px; }
+.step { display: flex; gap: 24px; align-items: flex-start; }
+.num { width: 56px; height: 56px; flex: none; border-radius: 28px; background: #F5B83D; color: #141821; font-family: 'Unbounded', Arial, sans-serif; font-size: 24px; font-weight: 600; line-height: 56px; text-align: center; }
+.stx { display: flex; flex-direction: column; gap: 6px; }
+.stx .desc { font-size: 28px; color: #B7BFCC; }
+
+/* extras strip */
+.extras { margin-top: auto; display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+.extras .xl { font-size: 24px; font-weight: 600; color: #A3530A; letter-spacing: 2px; text-transform: uppercase; }
+
+/* accent statement */
+.facts { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 48px; margin-top: auto; }
+.fact { border-top: 4px solid #141821; padding-top: 24px; display: flex; flex-direction: column; gap: 10px; }
+.fact .desc { font-size: 28px; color: #3D3115; }
+
+/* timeline */
+.tl { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 32px; margin-top: 80px; }
+.ph { border-top: 6px solid #F5B83D; padding-top: 28px; display: flex; flex-direction: column; gap: 14px; }
+.ph.dim { border-top-color: #3A4358; }
+.ph .k { font-size: 24px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: #F5B83D; }
+.ph .desc { font-size: 28px; color: #B7BFCC; }
+.ph .when { align-self: flex-start; font-size: 24px; font-weight: 600; padding: 6px 18px; border-radius: 40px; border: 2px solid #3A4358; color: #D9DEE6; margin-top: 8px; }
+.note { margin-top: auto; font-size: 28px; color: #9AA3B2; }
+
+/* final */
+.nextsteps { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 32px; margin-top: 72px; }
+.contact { margin-top: auto; font-size: 28px; color: #B7BFCC; }
+
+/* motion */
+@keyframes rise { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: translateY(0px); } }
+.r { animation: rise 600ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.d1 { animation-delay: 60ms; }
+.d2 { animation-delay: 140ms; }
+.d3 { animation-delay: 220ms; }
+.d4 { animation-delay: 300ms; }
+.d5 { animation-delay: 380ms; }
+.d6 { animation-delay: 440ms; }
+
+</style>
+</head>
+<body>
+<div id="stage">
+<section id="cover" class="cover" lang="uz" data-transition="fade">
+<svg class="glow" width="1920" height="1080" viewBox="0 0 1920 1080" aria-label="Fon bezagi"><defs><radialGradient id="ga" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#F5B83D" stop-opacity="0.30"/><stop offset="1" stop-color="#F5B83D" stop-opacity="0"/></radialGradient><radialGradient id="gb" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#7C9BFF" stop-opacity="0.22"/><stop offset="1" stop-color="#7C9BFF" stop-opacity="0"/></radialGradient></defs><circle cx="1540" cy="240" r="640" fill="url(#ga)"/><circle cx="1820" cy="1000" r="560" fill="url(#gb)"/></svg>
+<p class="eyebrow r d1">Loyiha taklifi · 2026</p>
+<div class="r d2">
+<h1>Darsxona</h1>
+<p class="lead">Ustoz va o’quvchilar uchun bitta onlayn maktab: guruhlar, darslar, testlar va vazifalar bir joyda — telefonda, planshetda va kompyuterda.</p>
+</div>
+<div class="pills r d3">
+<p class="pill">Guruhlar</p>
+<p class="pill">Onlayn darslar</p>
+<p class="pill">Video darsliklar</p>
+<p class="pill">Mock testlar</p>
+<p class="pill">Chat</p>
+<p class="pill">Vazifalar</p>
+</div>
+<aside>Darsxona — ishchi nom, keyin o’zgartirish mumkin. Bir jumlada: ustozning butun o’quv ishi bitta veb-ilovada, har qanday qurilmada ochiladi.</aside>
+</section>
+
+<section id="muammo" class="light" lang="uz">
+<p class="eyebrow">Hozirgi holat</p>
+<h2>Darslar bir necha joyga sochilgan</h2>
+<div class="grid3">
+<div class="card r d1"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><h3>Telegram guruhlar</h3><p class="desc">Vazifa va savollar xabarlar orasida yo’qolib ketadi</p></div>
+<div class="card r d2"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><h3>Zoom havolalari</h3><p class="desc">Har dars uchun yangi havola, yozuvlar saqlanmaydi</p></div>
+<div class="card r d3"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><h3>Qog’oz testlar</h3><p class="desc">Tekshirish ko’p vaqt oladi, xatolar tahlil qilinmaydi</p></div>
+</div>
+<p class="bottomline r d4">Natijada ustoz vaqti tashkiliy ishga ketadi, darsni o’tkazib yuborgan o’quvchi esa uni qayta ko’ra olmaydi.</p>
+<aside>Hozir ustoz bir vaqtda bir nechta vositadan foydalanadi. Har biri alohida, ular orasida ma’lumot yo’qoladi.</aside>
+</section>
+
+<section id="yechim" lang="uz">
+<p class="eyebrow">Yechim</p>
+<h2>Hammasi bitta ilovada</h2>
+<div class="split wide">
+<div>
+<p class="lead r d1">Brauzerda ochiladi va telefon ekraniga ilova kabi qo’yiladi.</p>
+<div class="pts">
+<div class="pt r d2"><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><p class="tx">Bitta havola — barcha o’quvchilar uchun</p></div>
+<div class="pt r d3"><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><p class="tx">Har bir o’quvchining o’z kabineti</p></div>
+<div class="pt r d4"><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><p class="tx">Play Market yoki App Store shart emas</p></div>
+</div>
+</div>
+<div class="win r d2">
+<div class="winbar"><span class="dot" style="display:block;border-radius:50%"></span><span class="dot" style="display:block;border-radius:50%"></span><span class="dot" style="display:block;border-radius:50%"></span></div>
+<div class="winbody">
+<div class="side">
+<p class="nav on">Guruhlar</p>
+<p class="nav">Darslar</p>
+<p class="nav">Videolar</p>
+<p class="nav">Testlar</p>
+<p class="nav">Chat</p>
+<p class="nav">Vazifalar</p>
+</div>
+<div class="wmain">
+<p class="wtitle">2-guruh · O’rta daraja</p>
+<p class="meta">18 o’quvchi · Du, Chor, Ju</p>
+<div class="row"><p class="nm">Jonli dars</p><p class="tag">Bugun 19:00</p></div>
+<div class="row"><p class="nm">Mock test №4</p><p class="meta">15/18 topshirdi</p></div>
+<div class="row"><p class="nm">Vazifa: 5-mavzu</p><p class="tag blue">Ertaga</p></div>
+</div>
+</div>
+</div>
+</div>
+<aside>O’ngda — ustoz kabinetining namunaviy ko’rinishi. Chap menyuda oltita bo’lim, o’rtada tanlangan guruhning bugungi ishlari.</aside>
+</section>
+
+<section id="imkon" class="alt" lang="uz">
+<p class="eyebrow">Imkoniyatlar</p>
+<h2>Oltita asosiy bo’lim</h2>
+<div class="grid3">
+<div class="card r d1"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><circle cx="17" cy="9" r="2.5"/><path d="M2.5 20c.6-3.5 3.3-5.5 6.5-5.5s5.9 2 6.5 5.5"/><path d="M16 14.6c2.8.2 4.8 2 5.3 5.4"/></svg><h3>Guruhlar</h3><p class="desc">O’quvchilarni daraja, kurs yoki vaqt bo’yicha guruhlash</p></div>
+<div class="card r d2"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><h3>Onlayn darslar</h3><p class="desc">Jonli dars bir tugmada, yozuvi avtomatik saqlanadi</p></div>
+<div class="card r d3"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor" stroke="none"/></svg><h3>Video darsliklar</h3><p class="desc">Darslarni joylang, o’quvchi istalgan payt qayta ko’radi</p></div>
+<div class="card r d4"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg><h3>Mock testlar</h3><p class="desc">O’zi tekshiriladi, ball va xatolar darhol chiqadi</p></div>
+<div class="card r d5"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><h3>Chat</h3><p class="desc">Guruh va shaxsiy chat: savol to’g’ridan-to’g’ri ustozga</p></div>
+<div class="card r d6"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/><path d="M8 7h7"/></svg><h3>Vazifalar</h3><p class="desc">Vazifa berish, topshirish va baholash bir joyda</p></div>
+</div>
+<aside>Platformaning oltita asosiy bo’limi. Keyingi slaydlarda har biri alohida ko’rsatiladi.</aside>
+</section>
+
+<section id="guruhlar" lang="uz">
+<p class="eyebrow">01 — Guruhlar</p>
+<h2>O’quvchilarni guruhlarga ajrating</h2>
+<div class="split">
+<div class="pts">
+<div class="pt r d1"><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><p class="tx">Guruh yaratish va o’quvchini havola orqali qo’shish</p></div>
+<div class="pt r d2"><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><p class="tx">Har bir guruhning o’z jadvali, darslari, testlari va chati</p></div>
+<div class="pt r d3"><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><p class="tx">Bitta o’quvchi bir nechta guruhda bo’lishi mumkin</p></div>
+<div class="pt r d4"><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><p class="tx">Guruh bo’yicha davomat va o’zlashtirish ko’rsatkichi</p></div>
+</div>
+<div class="panel r d2">
+<p class="ptitle">Guruhlarim</p>
+<div class="row"><div class="col"><p class="nm">1-guruh · Boshlang’ich</p><p class="meta">12 o’quvchi · Du, Chor, Ju 16:00</p></div><p class="tag">Faol</p></div>
+<div class="row"><div class="col"><p class="nm">2-guruh · O’rta</p><p class="meta">18 o’quvchi · Du, Chor, Ju 19:00</p></div><p class="tag">Faol</p></div>
+<div class="row"><div class="col"><p class="nm">Intensiv · Imtihon</p><p class="meta">9 o’quvchi · Se, Pay 15:00</p></div><p class="tag blue">Yangi</p></div>
+<p class="addrow">+ Yangi guruh ochish</p>
+</div>
+</div>
+<aside>Ustoz guruh ochadi, havolani yuboradi, o’quvchilar o’zi qo’shiladi. Guruh nomlari va raqamlar namuna uchun.</aside>
+</section>
+
+<section id="darslar" class="light" lang="uz">
+<p class="eyebrow">02 — Darslar</p>
+<h2>Jonli dars va video darsliklar</h2>
+<div class="split">
+<div class="pts">
+<div class="pt r d1"><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><p class="tx">Jonli darsni bir tugma bilan boshlash, o’quvchilarga bildirishnoma boradi</p></div>
+<div class="pt r d2"><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><p class="tx">Ekran ulashish, doska va savol berish imkoniyati</p></div>
+<div class="pt r d3"><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><p class="tx">Dars yozuvi avtomatik ravishda video darslikka aylanadi</p></div>
+<div class="pt r d4"><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><p class="tx">O’quvchi videoni istalgan payt qayta ko’radi, to’xtagan joyi eslab qolinadi</p></div>
+</div>
+<div class="panel r d2">
+<div class="player"><svg class="play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor" stroke="none"/></svg></div>
+<div class="bar"><div class="fill" style="width:62%"></div></div>
+<div class="row"><p class="nm">1-dars. Kirish</p><p class="meta">24:10</p></div>
+<div class="row"><p class="nm">2-dars. Asosiy qoidalar</p><p class="meta">31:45</p></div>
+<div class="row"><p class="nm">3-dars. Mashqlar</p><p class="tag">Yangi</p></div>
+</div>
+</div>
+<aside>Darsni o’tkazib yuborgan o’quvchi uni yozuvdan ko’radi. Ustoz oldindan yozib olingan videolarni ham joylay oladi.</aside>
+</section>
+
+<section id="testlar" lang="uz">
+<p class="eyebrow">03 — Mock testlar</p>
+<h2>Testlar o’zi tekshiriladi</h2>
+<div class="split">
+<div class="pts">
+<div class="pt r d1"><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><p class="tx">Test tuzish: variantli, yozma va audio savollar</p></div>
+<div class="pt r d2"><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><p class="tx">Vaqt chegarasi va har o’quvchiga aralash tartibdagi savollar</p></div>
+<div class="pt r d3"><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><p class="tx">Natija darhol: ball, xatolar va to’g’ri javob izohi</p></div>
+<div class="pt r d4"><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><p class="tx">Xato qilingan savollar bir bosishda qayta ishlash vazifasiga aylanadi</p></div>
+</div>
+<div class="panel r d2">
+<p class="ptitle">Mock test №4 natijasi</p>
+<div class="score"><p class="big">34</p><p class="of">/ 40 ball</p></div>
+<div class="secgroup"><div class="secrow"><p class="lbl">1-bo’lim</p><p class="meta">9 / 10</p></div><div class="bar dark-bar"><div class="fill" style="width:90%"></div></div></div>
+<div class="secgroup"><div class="secrow"><p class="lbl">2-bo’lim</p><p class="meta">8 / 10</p></div><div class="bar dark-bar"><div class="fill" style="width:80%"></div></div></div>
+<div class="secgroup"><div class="secrow"><p class="lbl">3-bo’lim</p><p class="meta">10 / 10</p></div><div class="bar dark-bar"><div class="fill" style="width:100%"></div></div></div>
+<div class="secgroup"><div class="secrow"><p class="lbl">4-bo’lim</p><p class="meta">7 / 10</p></div><div class="bar dark-bar"><div class="fill" style="width:70%"></div></div></div>
+<p class="tag blue" style="align-self:flex-start">6 ta xato → vazifaga qo’shildi</p>
+</div>
+</div>
+<aside>O’quvchi testni yechadi, natija shu zahoti chiqadi. Xato savollar avtomatik ravishda uyga vazifa sifatida qaytadi. Raqamlar namuna.</aside>
+</section>
+
+<section id="chat" class="alt" lang="uz">
+<p class="eyebrow">04 — Chat va vazifalar</p>
+<h2>Ustoz bilan aloqa uzilmaydi</h2>
+<div class="split">
+<div class="panel r d1">
+<p class="ptitle">Chat · 2-guruh</p>
+<p class="who">O’quvchi</p>
+<p class="bub them">Ustoz, 5-savolni tushunmadim</p>
+<p class="who right">Ustoz</p>
+<p class="bub me">3-dars videosining 12-daqiqasini ko’ring, keyin yana yozing</p>
+<p class="who">O’quvchi</p>
+<p class="bub them">Rahmat, tushundim!</p>
+</div>
+<div class="steps">
+<div class="step r d2"><p class="num">1</p><div class="stx"><h3>Ustoz vazifa beradi</h3><p class="desc">Muddati bilan, guruhga yoki bitta o’quvchiga</p></div></div>
+<div class="step r d3"><p class="num">2</p><div class="stx"><h3>O’quvchi topshiradi</h3><p class="desc">Matn, rasm, fayl yoki audio</p></div></div>
+<div class="step r d4"><p class="num">3</p><div class="stx"><h3>Ustoz tekshiradi</h3><p class="desc">Baho va izoh qoldiradi</p></div></div>
+<div class="step r d5"><p class="num">4</p><div class="stx"><h3>Eslatma boradi</h3><p class="desc">Topshirmaganlarga muddat yaqinlashganda avtomatik</p></div></div>
+</div>
+</div>
+<aside>Chap tomonda guruh chati, o’ngda vazifa jarayoni. Qilinmagan ish bir bosishda vazifa qilib yuboriladi.</aside>
+</section>
+
+<section id="nazorat" class="light" lang="uz">
+<p class="eyebrow">05 — Nazorat</p>
+<h2>Hamma narsa ko’z oldingizda</h2>
+<div class="grid3">
+<div class="card r d1"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg><h3>Davomat</h3><p class="desc">Kim darsga kirdi, kim videoni oxirigacha ko’rdi</p></div>
+<div class="card r d2"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M3 20h18"/></svg><h3>O’zlashtirish</h3><p class="desc">Har o’quvchi va guruh bo’yicha test ballari o’sishi</p></div>
+<div class="card r d3"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v4"/><path d="M12 17.5v.5"/></svg><h3>Orqada qolganlar</h3><p class="desc">Topshirilmagan vazifa va qoldirilgan darslar ro’yxati</p></div>
+</div>
+<div class="extras r d4">
+<p class="xl">Keyingi bosqichda</p>
+<p class="pill">Ota-onaga hisobot</p>
+<p class="pill">To’lov nazorati</p>
+<p class="pill">Reyting va sertifikat</p>
+<p class="pill">Telegram bildirishnoma</p>
+</div>
+<aside>Ustoz paneli: bir qarashda kim qatnashyapti, kim orqada qolyapti. Pastdagilar majburiy emas, keyin qo’shish mumkin.</aside>
+</section>
+
+<section id="qurilma" class="accent" lang="uz">
+<p class="eyebrow">Har qanday qurilmada</p>
+<h1 class="r d1">Bitta havola — telefon, planshet va kompyuter</h1>
+<div class="facts">
+<div class="fact r d2"><h3>O’rnatish shart emas</h3><p class="desc">Havolani ochish kifoya, brauzerning o’zi yetadi</p></div>
+<div class="fact r d3"><h3>Ilova kabi ishlaydi</h3><p class="desc">Telefon ekraniga belgi qo’yiladi, bildirishnomalar keladi</p></div>
+<div class="fact r d4"><h3>Sekin internetga mos</h3><p class="desc">Video sifati tarmoq tezligiga qarab moslashadi</p></div>
+</div>
+<aside>Bu veb-ilova (PWA): bitta kod hamma qurilmada ishlaydi, alohida Android va iPhone ilovasi kerak emas.</aside>
+</section>
+
+<section id="reja" lang="uz">
+<p class="eyebrow">Reja</p>
+<h2>Ishlab chiqish bosqichlari</h2>
+<div class="tl">
+<div class="ph r d1"><p class="k">1-bosqich</p><h3>Asos</h3><p class="desc">Kirish, guruhlar, chat va vazifalar</p><p class="when">[__ hafta]</p></div>
+<div class="ph r d2"><p class="k">2-bosqich</p><h3>Kontent</h3><p class="desc">Video darsliklar va mock testlar</p><p class="when">[__ hafta]</p></div>
+<div class="ph dim r d3"><p class="k">3-bosqich</p><h3>Jonli dars</h3><p class="desc">Onlayn darslar va nazorat paneli</p><p class="when">[__ hafta]</p></div>
+<div class="ph dim r d4"><p class="k">4-bosqich</p><h3>Ishga tushirish</h3><p class="desc">Haqiqiy guruhda sinov va tuzatishlar</p><p class="when">[__ hafta]</p></div>
+</div>
+<p class="note r d5">Muddat va narx funksiyalar ro’yxati tasdiqlangandan keyin aniqlanadi.</p>
+<aside>Birinchi bosqichdan keyinoq ustoz platformadan foydalana boshlaydi, qolganlari ustiga qo’shiladi.</aside>
+</section>
+
+<section id="yakun" lang="uz">
+<svg class="glow" width="1920" height="1080" viewBox="0 0 1920 1080" aria-label="Fon bezagi"><defs><radialGradient id="ya" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#F5B83D" stop-opacity="0.26"/><stop offset="1" stop-color="#F5B83D" stop-opacity="0"/></radialGradient></defs><circle cx="1600" cy="160" r="620" fill="url(#ya)"/></svg>
+<p class="eyebrow">Keyingi qadam</p>
+<h1 class="r d1">Boshlaymizmi?</h1>
+<div class="nextsteps">
+<div class="card r d2"><p class="num">1</p><h3>Funksiyalarni birga tasdiqlaymiz</h3></div>
+<div class="card r d3"><p class="num">2</p><h3>Ekranlar dizaynini ko’rsatamiz</h3></div>
+<div class="card r d4"><p class="num">3</p><h3>Birinchi versiyani guruhda sinaymiz</h3></div>
+</div>
+<p class="contact r d5">[Ism] · [Telefon] · [Telegram]</p>
+<aside>Yakun: uchta oddiy qadam. Aloqa ma’lumotlarini o’zingiznikiga almashtiring.</aside>
+</section>
+
+</div>
+<div class="hud"><button id="prev" aria-label="Oldingi">‹</button><span id="cnt"></span><button id="next" aria-label="Keyingi">›</button><button id="fs">To‘liq ekran</button></div>
+<script>
+const S=[...document.querySelectorAll('#stage>section')];let i=0;
+const n=parseInt(location.hash.replace('#slide-',''));if(n>0&&n<=S.length)i=n-1;
+function fit(){const st=document.getElementById('stage');const k=Math.min(innerWidth/1920,innerHeight/1080);st.style.transform='translate('+((innerWidth-1920*k)/2)+'px,'+((innerHeight-1080*k)/2)+'px) scale('+k+')';}
+function show(j){i=Math.max(0,Math.min(S.length-1,j));S.forEach((s,k)=>s.classList.toggle('active',k===i));document.getElementById('cnt').textContent=(i+1)+' / '+S.length;history.replaceState(null,'','#slide-'+(i+1));}
+addEventListener('resize',fit);fit();show(i);
+addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();show(i+1)}if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();show(i-1)}if(e.key==='Home')show(0);if(e.key==='End')show(S.length-1)});
+document.getElementById('next').onclick=()=>show(i+1);document.getElementById('prev').onclick=()=>show(i-1);
+document.getElementById('fs').onclick=()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()};
+document.getElementById('stage').addEventListener('click',e=>{show(e.clientX>innerWidth/3?i+1:i-1)});
+let tx=null;addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
+addEventListener('touchend',e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>40)show(d<0?i+1:i-1);tx=null});
+</script>
+</body>
+</html>

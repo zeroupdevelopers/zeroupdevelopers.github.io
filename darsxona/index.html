@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<style>body{margin:0}</style>
+<title>Darsxona prototipi</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: ilova qobig'i — chapda menyu (telefonda pastki menyu), o'ngda tanlangan bo'lim. Bitta qorong'i ko'rinish ataylab tanlangan. */
+:root{
+  --bg:#10131A; --bg2:#161B26; --card:#1C2230; --card2:#232A3A; --line:#283044;
+  --fg:#F3F0E8; --mut:#9AA3B2; --soft:#C3CAD6;
+  --acc:#F5B83D; --acc-ink:#141821; --blue:#8FA9FF; --ok:#5FD39A; --warn:#FF8A65;
+  --display:'Unbounded', 'Arial Black', Arial, sans-serif;
+  --text:'Inter', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{background:var(--bg);color:var(--fg);font-family:var(--text);font-size:15px;line-height:1.5}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+h1,h2,h3{font-family:var(--display);margin:0;letter-spacing:-.01em;text-wrap:balance}
+p{margin:0}
+
+.app{display:grid;grid-template-columns:248px 1fr;min-height:100%}
+.side{background:var(--bg2);border-right:1px solid var(--line);padding:24px 16px;display:flex;flex-direction:column;gap:6px;position:sticky;top:0;height:100vh}
+.logo{font-family:var(--display);font-weight:700;font-size:20px;display:flex;align-items:center;gap:10px;padding:0 10px 18px}
+.logo i{width:30px;height:30px;border-radius:9px;background:var(--acc);display:grid;place-items:center;color:var(--acc-ink);font-style:normal;font-size:15px}
+.nav{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:12px;color:var(--mut);text-decoration:none;font-weight:500;border:0;background:none;text-align:left;width:100%}
+.nav svg{width:20px;height:20px;flex:none}
+.nav:hover{background:var(--card);color:var(--fg)}
+.nav.on{background:var(--card2);color:var(--fg)}
+.nav.on svg{color:var(--acc)}
+.nav .cnt{margin-left:auto;background:var(--acc);color:var(--acc-ink);font-size:12px;font-weight:600;border-radius:20px;padding:1px 8px}
+.role{margin-top:auto;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px;display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.role button{border:0;background:none;border-radius:10px;padding:8px;color:var(--mut);font-weight:600;font-size:13px}
+.role button.on{background:var(--acc);color:var(--acc-ink)}
+.rolecap{font-size:12px;color:var(--mut);padding:10px 10px 6px}
+
+.main{padding-block:28px 40px;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));min-width:0}
+.wrap{max-width:1120px;margin:0 auto;display:flex;flex-direction:column;gap:22px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.top h1{font-size:26px}
+.sub{color:var(--mut)}
+.demo{font-size:12px;color:var(--mut);border:1px dashed var(--line);border-radius:20px;padding:4px 12px}
+
+.btn{border:0;border-radius:12px;padding:11px 18px;font-weight:600;background:var(--acc);color:var(--acc-ink);display:inline-flex;align-items:center;gap:8px;transition:transform .15s, filter .15s}
+.btn:hover{filter:brightness(1.07)}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:var(--card2);color:var(--fg);border:1px solid var(--line)}
+.btn.sm{padding:7px 12px;font-size:13px;border-radius:10px}
+
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;min-width:0}
+.panel h3{font-size:15px;margin-bottom:14px}
+.grid{display:grid;gap:16px}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g2{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}
+.stat .v{font-family:var(--display);font-size:28px;font-weight:600;font-variant-numeric:tabular-nums}
+.stat .l{color:var(--mut);font-size:13px}
+
+.live{background:linear-gradient(120deg,#2A2414 0%,var(--card) 60%);border-color:#4A3D1C;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.live .t{font-family:var(--display);font-size:20px;font-weight:600}
+.dotlive{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--warn);margin-right:8px;animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.35}}
+
+.row{display:flex;align-items:center;gap:12px;padding:12px;border-radius:14px;background:var(--card2)}
+.row + .row{margin-top:8px}
+.row .grow{flex:1;min-width:0}
+.row .nm{font-weight:600}
+.row .mt{font-size:13px;color:var(--mut)}
+.av{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:600;font-size:13px;flex:none;color:var(--acc-ink)}
+.tag{font-size:12px;font-weight:600;padding:3px 10px;border-radius:20px;white-space:nowrap}
+.t-acc{background:var(--acc);color:var(--acc-ink)}
+.t-blue{background:var(--blue);color:#10131A}
+.t-ok{background:var(--ok);color:#0E2219}
+.t-warn{background:var(--warn);color:#2A1208}
+.bar{height:8px;border-radius:6px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc);border-radius:6px}
+
+.gcard{cursor:pointer;transition:border-color .15s, transform .15s;text-align:left;color:inherit}
+.gcard:hover{border-color:var(--acc);transform:translateY(-2px)}
+.gcard .gn{font-family:var(--display);font-size:17px;font-weight:600;margin:10px 0 4px}
+.gcard.sel{border-color:var(--acc)}
+.newcard{border:1.5px dashed var(--line);background:none;color:var(--mut);display:grid;place-items:center;min-height:150px;border-radius:20px;font-weight:600}
+.newcard:hover{color:var(--acc);border-color:var(--acc)}
+
+.player{aspect-ratio:16/9;max-width:100%;border-radius:16px;background:radial-gradient(circle at 70% 30%,#2B3550,#141821 70%);display:grid;place-items:center;position:relative;overflow:hidden}
+.playbtn{width:72px;height:72px;border-radius:50%;background:var(--acc);border:0;display:grid;place-items:center;color:var(--acc-ink)}
+.playbtn svg{width:30px;height:30px}
+.ptitle{position:absolute;left:18px;bottom:16px;right:18px;font-weight:600;text-shadow:0 2px 12px rgba(0,0,0,.6)}
+.vid{cursor:pointer;border:1px solid transparent;width:100%;text-align:left;color:inherit}
+.vid.on{border-color:var(--acc)}
+.thumb{width:84px;height:52px;border-radius:10px;background:linear-gradient(135deg,#2B3550,#1A2030);display:grid;place-items:center;flex:none;color:var(--acc)}
+
+.q{display:flex;flex-direction:column;gap:8px}
+.q + .q{margin-top:18px}
+.q .qt{font-weight:600}
+.opt{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:var(--card2);border:1px solid transparent;cursor:pointer}
+.opt input{accent-color:var(--acc)}
+.opt.right{border-color:var(--ok)}
+.opt.wrong{border-color:var(--warn)}
+.result{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.result .big{font-family:var(--display);font-size:44px;font-weight:700;color:var(--acc)}
+
+.chat{display:grid;grid-template-columns:260px minmax(0,1fr);gap:16px;min-height:520px}
+.clist .row{cursor:pointer;border:1px solid transparent;width:100%;text-align:left;color:inherit}
+.clist .row.on{border-color:var(--acc)}
+.msgs{display:flex;flex-direction:column;gap:10px;flex:1;overflow-y:auto;padding:4px 2px 12px;max-height:440px}
+.b{max-width:78%;padding:10px 14px;border-radius:16px;background:var(--card2)}
+.b .w{font-size:12px;color:var(--mut);margin-bottom:2px}
+.b.me{align-self:flex-end;background:var(--acc);color:var(--acc-ink)}
+.b.me .w{color:#5A4A1E}
+.cbox{display:flex;flex-direction:column;min-width:0}
+.send{display:flex;gap:8px;border-top:1px solid var(--line);padding-top:12px}
+.inp{flex:1;min-width:0;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:11px 14px}
+.inp:focus{border-color:var(--acc);outline:none}
+
+.kan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
+.kcol h3{display:flex;justify-content:space-between}
+.task{background:var(--card2);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:6px}
+.task + .task{margin-top:10px}
+.task .tn{font-weight:600}
+.task .ft{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.form{display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:10px;align-items:end}
+.form label{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--mut)}
+select.inp{appearance:auto}
+
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom, 0px));transform:translate(-50%,20px);opacity:0;background:var(--fg);color:var(--bg);padding:12px 18px;border-radius:14px;font-weight:600;transition:all .25s;z-index:50;max-width:calc(100% - 32px)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.view{animation:in .35s ease both}
+@keyframes in{from{opacity:.4;transform:translateY(8px)}}
+.onlyT{} .onlyS{}
+body.student .onlyT{display:none!important}
+body.teacher .onlyS{display:none!important}
+
+@media (max-width:980px){
+  .g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .g3{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .g2,.kan{grid-template-columns:minmax(0,1fr)}
+  .form{grid-template-columns:1fr 1fr}
+}
+@media (max-width:860px){
+  .app{grid-template-columns:minmax(0,1fr)}
+  .side{position:fixed;inset:auto 0 0 0;height:auto;flex-direction:row;padding:8px max(8px, env(safe-area-inset-right, 0px)) calc(8px + env(safe-area-inset-bottom, 0px)) max(8px, env(safe-area-inset-left, 0px));border-right:0;border-top:1px solid var(--line);z-index:20;gap:2px;justify-content:space-between}
+  .logo,.rolecap,.side .role{display:none}
+  .nav{flex:1 1 0;min-width:0;flex-direction:column;gap:3px;font-size:10.5px;padding:6px 2px;justify-content:center;align-items:center;text-align:center;white-space:nowrap}
+  .nav .cnt{display:none}
+  .main{padding-bottom:100px}
+  .mrole{display:grid!important}
+  .chat{grid-template-columns:1fr}
+  .toast{bottom:calc(90px + env(safe-area-inset-bottom, 0px))}
+}
+@media (max-width:520px){
+  .g3,.g4{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .form{grid-template-columns:1fr}
+  .top h1{font-size:21px}
+}
+.mrole{display:none;grid-template-columns:1fr 1fr;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px}
+.mrole button{border:0;background:none;border-radius:9px;padding:6px 12px;color:var(--mut);font-weight:600;font-size:13px}
+.mrole button.on{background:var(--acc);color:var(--acc-ink)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<div class="app">
+  <nav class="side" aria-label="Asosiy menyu">
+    <div class="logo"><i>D</i>Darsxona</div>
+    <a class="nav" href="#bosh" data-v="bosh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Bosh sahifa</a>
+    <a class="nav" href="#guruhlar" data-v="guruhlar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.5 3.3-5.5 6.5-5.5s5.9 2 6.5 5.5"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.6c2.8.2 4.8 2 5.3 5.4"/></svg>Guruhlar</a>
+    <a class="nav" href="#darslar" data-v="darslar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor"/></svg>Darslar</a>
+    <a class="nav" href="#testlar" data-v="testlar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l2.5 2.5L16 9"/><rect x="4" y="3" width="16" height="18" rx="3"/></svg>Testlar</a>
+    <a class="nav" href="#chat" data-v="chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v11H9l-5 4z"/></svg>Chat<span class="cnt" id="chatCnt">3</span></a>
+    <a class="nav" href="#vazifalar" data-v="vazifalar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 4h8M6 4h12a1 1 0 0 1 1 1v15a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"/><path d="M9 10h6M9 14h6M9 18h3"/></svg>Vazifalar</a>
+    <p class="rolecap">Kim sifatida ko’rish</p>
+    <div class="role" role="group" aria-label="Rol"><button data-role="teacher" class="on">Ustoz</button><button data-role="student">O’quvchi</button></div>
+  </nav>
+
+  <main class="main"><div class="wrap" id="view"></div></main>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const $ = (s, r=document) => r.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const colors = ['#F5B83D','#8FA9FF','#5FD39A','#FF8A65','#E9A6FF','#7FDBFF'];
+const avatar = (n,i) => `<span class="av" style="background:${colors[i%colors.length]}">${esc(n.split(' ').map(w=>w[0]).join('').slice(0,2))}</span>`;
+const icoPlay = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
+
+let role = 'teacher';
+const S = {
+  groups:[
+    {id:1,name:'1-guruh · Boshlang’ich',days:'Du, Chor, Ju · 16:00',prog:72,students:['Aziza Karimova','Bekzod Tursunov','Dilnoza Qodirova','Jasur Aliyev','Madina Rasulova']},
+    {id:2,name:'2-guruh · O’rta',days:'Du, Chor, Ju · 19:00',prog:81,students:['Sardor Yusupov','Nilufar Ismoilova','Otabek Rahimov','Shahzoda Ergasheva']},
+    {id:3,name:'Intensiv · Imtihon',days:'Se, Pay · 15:00',prog:64,students:['Ulug’bek Nazarov','Zarina Hamidova','Kamola Sobirova']}
+  ],
+  selGroup:1,
+  videos:[
+    {t:'1-dars. Kirish',d:'24:10',w:100},{t:'2-dars. Asosiy qoidalar',d:'31:45',w:62},
+    {t:'3-dars. Mashqlar',d:'18:20',w:0},{t:'4-dars. Takrorlash',d:'27:05',w:0}
+  ],
+  selVideo:1,
+  tests:[
+    {n:'Mock test №4',g:'2-guruh',q:40,done:'15/18',avg:'78%'},
+    {n:'Mock test №3',g:'2-guruh',q:40,done:'18/18',avg:'74%'},
+    {n:'Kirish testi',g:'1-guruh',q:20,done:'11/12',avg:'69%'}
+  ],
+  quiz:[
+    {q:'“She ___ to school every day.” bo’sh joyga mos so’z:',o:['go','goes','going'],a:1},
+    {q:'12 × 8 nechaga teng?',o:['96','86','108'],a:0},
+    {q:'O’zbekiston poytaxti:',o:['Samarqand','Buxoro','Toshkent'],a:2}
+  ],
+  quizDone:null,
+  chats:[
+    {n:'2-guruh · O’rta',m:[{w:'Sardor',t:'Ustoz, bugungi dars soat nechida?'},{w:'Siz',t:'19:00 da, havola shu yerda chiqadi',me:1},{w:'Nilufar',t:'5-savolni tushunmadim'}]},
+    {n:'Aziza Karimova',m:[{w:'Aziza',t:'Vazifani yubordim, tekshirib bering'}]},
+    {n:'1-guruh · Boshlang’ich',m:[{w:'Jasur',t:'Rahmat ustoz!'}]}
+  ],
+  selChat:0,
+  tasks:[
+    {id:1,n:'5-mavzu: 20 ta mashq',g:'2-guruh',due:'Ertaga',st:'given'},
+    {id:2,n:'Mock №4 xatolari ustida ishlash',g:'2-guruh',due:'Juma',st:'given'},
+    {id:3,n:'Insho: “Mening oilam”',g:'1-guruh',due:'Bugun',st:'sent',who:'Aziza Karimova'},
+    {id:4,n:'Lug’at: 30 ta so’z',g:'Intensiv',due:'Kecha',st:'sent',who:'Zarina Hamidova'},
+    {id:5,n:'4-mavzu mashqlari',g:'1-guruh',due:'Dushanba',st:'graded',who:'Bekzod Tursunov',grade:'5'}
+  ]
+};
+
+function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(()=>el.classList.remove('show'),2600)}
+function head(title, sub, right=''){return `<div class="top"><div><h1>${title}</h1><p class="sub">${sub}</p></div><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">${right}<div class="mrole" role="group" aria-label="Rol"><button data-role="teacher" class="${role==='teacher'?'on':''}">Ustoz</button><button data-role="student" class="${role==='student'?'on':''}">O’quvchi</button></div><span class="demo">Namuna ma’lumot</span></div></div>`}
+
+const V = {
+bosh(){
+  const T = role==='teacher';
+  const late = [['Jasur Aliyev','2 ta vazifa topshirmagan'],['Kamola Sobirova','Oxirgi 2 darsga kirmagan'],['Otabek Rahimov','Mock №4 ni yechmagan']];
+  return head(T?'Xayrli kun, ustoz':'Salom, Aziza', T?'Bugun 2 ta dars va 2 ta tekshirilmagan vazifa bor':'Bugun 1 ta dars va 1 ta vazifa muddati bor') + `
+  <div class="panel live"><div><p class="sub"><span class="dotlive"></span>Bugun 19:00 · Jonli dars</p><p class="t">2-guruh · O’rta — 5-mavzu</p></div>
+   <button class="btn" data-act="live">${T?'Darsni boshlash':'Darsga kirish'}</button></div>
+  <div class="grid g4">
+   ${(T?[['3','Guruh'],['12','O’quvchi'],['2','Tekshirilmagan vazifa'],['78%','O’rtacha ball']]:[['92%','Davomat'],['34/40','Oxirgi test'],['1','Ochiq vazifa'],['#3','Guruhdagi o’rin']]).map(s=>`<div class="panel stat"><p class="v">${s[0]}</p><p class="l">${s[1]}</p></div>`).join('')}
+  </div>
+  <div class="grid g2">
+   <div class="panel"><h3>${T?'Orqada qolganlar':'Yaqin vazifalar'}</h3>
+    ${T? late.map((l,i)=>`<div class="row">${avatar(l[0],i+2)}<div class="grow"><p class="nm">${l[0]}</p><p class="mt">${l[1]}</p></div><button class="btn sm ghost" data-act="remind" data-n="${esc(l[0])}">Eslatma</button></div>`).join('')
+       : S.tasks.filter(t=>t.st==='given').map(t=>`<div class="row"><div class="grow"><p class="nm">${esc(t.n)}</p><p class="mt">${esc(t.g)} · muddat: ${esc(t.due)}</p></div><a class="btn sm" href="#vazifalar">Ochish</a></div>`).join('')}
+   </div>
+   <div class="panel"><h3>Guruhlar o’zlashtirishi</h3>
+    ${S.groups.map(g=>`<div style="margin-bottom:14px"><div style="display:flex;justify-content:space-between;font-size:14px;margin-bottom:6px"><span>${esc(g.name)}</span><span class="sub">${g.prog}%</span></div><div class="bar"><i style="width:${g.prog}%"></i></div></div>`).join('')}
+   </div>
+  </div>`;
+},
+guruhlar(){
+  const g = S.groups.find(x=>x.id===S.selGroup)||S.groups[0];
+  return head('Guruhlar', `${S.groups.length} ta guruh · ${S.groups.reduce((a,x)=>a+x.students.length,0)} o’quvchi`, `<button class="btn onlyT" data-act="newgroup">+ Yangi guruh</button>`) + `
+  <div class="grid g3">
+   ${S.groups.map((x,i)=>`<button class="panel gcard ${x.id===g.id?'sel':''}" data-group="${x.id}"><span class="tag ${i===2?'t-blue':'t-acc'}">${x.students.length} o’quvchi</span><p class="gn">${esc(x.name)}</p><p class="sub">${esc(x.days)}</p><div class="bar" style="margin-top:14px"><i style="width:${x.prog}%"></i></div></button>`).join('')}
+  </div>
+  <div class="panel"><div class="top" style="margin-bottom:12px"><h3 style="margin:0">${esc(g.name)} — o’quvchilar</h3><button class="btn sm ghost onlyT" data-act="invite">Taklif havolasini nusxalash</button></div>
+   ${g.students.map((s,i)=>`<div class="row">${avatar(s,i)}<div class="grow"><p class="nm">${esc(s)}</p><p class="mt">Davomat ${90-i*4}% · oxirgi test ${36-i*2}/40</p></div><a class="btn sm ghost onlyT" href="#chat">Yozish</a></div>`).join('')}
+  </div>`;
+},
+darslar(){
+  const v = S.videos[S.selVideo];
+  return head('Darslar', 'Jonli darslar va video darsliklar', `<button class="btn onlyT" data-act="upload">+ Video joylash</button>`) + `
+  <div class="grid g2">
+   <div class="panel"><div class="player"><button class="playbtn" data-act="play" aria-label="Videoni qo’yish">${icoPlay}</button><p class="ptitle">${esc(v.t)}</p></div>
+    <div class="bar" style="margin-top:14px"><i style="width:${v.w}%"></i></div>
+    <p class="sub" style="margin-top:8px">${v.w?`Siz ${v.w}% joyda to’xtagansiz`:'Hali ko’rilmagan'} · ${v.d}</p></div>
+   <div class="panel"><h3>Video darsliklar · 2-guruh</h3>
+    ${S.videos.map((x,i)=>`<button class="row vid ${i===S.selVideo?'on':''}" data-video="${i}"><span class="thumb">${icoPlay.replace('<svg','<svg width="20" height="20"')}</span><span class="grow"><span class="nm" style="display:block">${esc(x.t)}</span><span class="mt">${x.d}${x.w===100?' · ko’rildi':''}</span></span>${x.w===0?'<span class="tag t-acc">Yangi</span>':''}</button>`).join('')}
+   </div>
+  </div>
+  <div class="panel"><h3>Jadval</h3>
+   ${[['Bugun 19:00','2-guruh · 5-mavzu','t-warn','Jonli'],['Ertaga 16:00','1-guruh · 3-mavzu','t-blue','Rejada'],['Shanba 15:00','Intensiv · Mock tahlili','t-blue','Rejada']].map(r=>`<div class="row"><div class="grow"><p class="nm">${r[1]}</p><p class="mt">${r[0]} · yozuv avtomatik saqlanadi</p></div><span class="tag ${r[2]}">${r[3]}</span></div>`).join('')}
+  </div>`;
+},
+testlar(){
+  const qd = S.quizDone;
+  return head('Mock testlar', 'Testlar avtomatik tekshiriladi', `<button class="btn onlyT" data-act="newtest">+ Test tuzish</button>`) + `
+  <div class="grid g2">
+   <div class="panel"><h3>${qd?'Natija':'Namuna test · 3 savol'}</h3>
+    ${qd?`<div class="result"><p class="big">${qd.score}/3</p><div><p class="nm" style="font-weight:600">${qd.score===3?'Ajoyib, hammasi to’g’ri!':'Xatolar ustida ishlash vazifasi qo’shildi'}</p><p class="sub">Har bir savolda to’g’ri javob yashil rangda</p></div></div><div style="height:16px"></div>`:''}
+    <form id="quiz">
+     ${S.quiz.map((q,i)=>`<div class="q"><p class="qt">${i+1}. ${esc(q.q)}</p>${q.o.map((o,j)=>{let c='';if(qd){if(j===q.a)c='right';else if(qd.ans[i]===j)c='wrong';}return `<label class="opt ${c}"><input type="radio" name="q${i}" value="${j}" ${qd&&qd.ans[i]===j?'checked':''} ${qd?'disabled':''}>${esc(o)}</label>`}).join('')}</div>`).join('')}
+     <div style="margin-top:18px;display:flex;gap:10px">${qd?'<button type="button" class="btn ghost" data-act="retry">Qayta yechish</button>':'<button class="btn" type="submit">Testni topshirish</button>'}</div>
+    </form>
+   </div>
+   <div class="panel"><h3>Barcha testlar</h3>
+    ${S.tests.map(t=>`<div class="row"><div class="grow"><p class="nm">${esc(t.n)}</p><p class="mt">${esc(t.g)} · ${t.q} savol · topshirdi ${t.done}</p></div><span class="tag t-blue">${t.avg}</span></div>`).join('')}
+   </div>
+  </div>`;
+},
+chat(){
+  const c = S.chats[S.selChat];
+  return head('Chat', 'Guruh va shaxsiy yozishmalar') + `
+  <div class="chat">
+   <div class="panel clist">${S.chats.map((x,i)=>`<button class="row ${i===S.selChat?'on':''}" data-chat="${i}">${avatar(x.n,i)}<span class="grow"><span class="nm" style="display:block">${esc(x.n)}</span><span class="mt" style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(x.m[x.m.length-1].t)}</span></span></button>`).join('')}</div>
+   <div class="panel cbox"><h3>${esc(c.n)}</h3>
+    <div class="msgs" id="msgs">${c.m.map(m=>`<div class="b ${m.me?'me':''}"><p class="w">${esc(m.me?(role==='teacher'?'Siz (ustoz)':'Siz'):m.w)}</p><p>${esc(m.t)}</p></div>`).join('')}</div>
+    <form class="send" id="sendf"><input class="inp" id="msg" placeholder="Xabar yozing…" autocomplete="off" aria-label="Xabar"><button class="btn" type="submit">Yuborish</button></form>
+   </div>
+  </div>`;
+},
+vazifalar(){
+  const T = role==='teacher';
+  const col = (st, title) => { const list = S.tasks.filter(t=>t.st===st); return `<div class="panel kcol"><h3><span>${title}</span><span class="sub">${list.length}</span></h3>${list.map(t=>`<div class="task"><p class="tn">${esc(t.n)}</p><p class="mt sub" style="font-size:13px">${esc(t.g)}${t.who?' · '+esc(t.who):''}</p><div class="ft"><span class="tag ${t.due==='Bugun'||t.due==='Kecha'?'t-warn':'t-blue'}">${esc(t.due)}</span>${
+     st==='given'&&!T?`<button class="btn sm" data-act="submit" data-id="${t.id}">Topshirish</button>`:
+     st==='sent'&&T?`<button class="btn sm" data-act="grade" data-id="${t.id}">Baholash</button>`:
+     st==='graded'?`<span class="tag t-ok">Baho: ${esc(t.grade)}</span>`:''}</div></div>`).join('')||'<p class="sub">Hozircha bo’sh</p>'}</div>`};
+  return head('Vazifalar', T?'Vazifa bering, topshirilganini tekshiring':'Vazifalarni shu yerdan topshiring') + `
+  <form class="panel form onlyT" id="taskf">
+   <label>Vazifa<input class="inp" id="tn" placeholder="Masalan: 6-mavzu mashqlari" required></label>
+   <label>Guruh<select class="inp" id="tg">${S.groups.map(g=>`<option>${esc(g.name.split(' · ')[0])}</option>`).join('')}</select></label>
+   <label>Muddat<select class="inp" id="td"><option>Ertaga</option><option>Juma</option><option>Dushanba</option></select></label>
+   <button class="btn" type="submit">Vazifa berish</button>
+  </form>
+  <div class="kan">${col('given','Berilgan')}${col('sent','Topshirilgan')}${col('graded','Tekshirilgan')}</div>`;
+}};
+
+function render(){
+  let v = location.hash.slice(1); if(!V[v]) v='bosh';
+  document.body.className = role;
+  $('#view').innerHTML = `<div class="view wrap" style="max-width:none">${V[v]()}</div>`;
+  document.querySelectorAll('.side .nav').forEach(a=>a.classList.toggle('on', a.dataset.v===v));
+  document.querySelectorAll('[data-role]').forEach(b=>b.classList.toggle('on', b.dataset.role===role));
+  const m = $('#msgs'); if(m) m.scrollTop = m.scrollHeight;
+}
+window.addEventListener('hashchange', render);
+
+document.addEventListener('click', e=>{
+  const r = e.target.closest('[data-role]'); if(r){ role = r.dataset.role; render(); toast(role==='teacher'?'Ustoz ko’rinishi':'O’quvchi ko’rinishi'); return; }
+  const g = e.target.closest('[data-group]'); if(g){ S.selGroup=+g.dataset.group; render(); return; }
+  const vi = e.target.closest('[data-video]'); if(vi){ S.selVideo=+vi.dataset.video; render(); return; }
+  const c = e.target.closest('[data-chat]'); if(c){ S.selChat=+c.dataset.chat; render(); return; }
+  const a = e.target.closest('[data-act]'); if(!a) return;
+  const act = a.dataset.act;
+  if(act==='live') toast(role==='teacher'?'Jonli dars boshlandi: 2-guruhga bildirishnoma ketdi':'Darsga ulanmoqdasiz…');
+  if(act==='remind') toast(`${a.dataset.n} ga eslatma yuborildi`);
+  if(act==='invite') toast('Taklif havolasi nusxalandi');
+  if(act==='upload') toast('Bu yerda video fayl tanlanadi (prototip)');
+  if(act==='newtest') toast('Test tuzish oynasi keyingi bosqichda');
+  if(act==='play'){ const v=S.videos[S.selVideo]; v.w=Math.min(100,v.w+25); render(); toast('Video davom etmoqda'); }
+  if(act==='newgroup'){ const n=S.groups.length+1; S.groups.push({id:Date.now(),name:`${n}-guruh · Yangi`,days:'Jadval belgilanmagan',prog:0,students:['Yangi o’quvchi']}); render(); toast('Yangi guruh ochildi'); }
+  if(act==='retry'){ S.quizDone=null; render(); }
+  if(act==='submit'){ const t=S.tasks.find(x=>x.id==a.dataset.id); t.st='sent'; t.who='Aziza Karimova'; render(); toast('Vazifa ustozga yuborildi'); }
+  if(act==='grade'){ const t=S.tasks.find(x=>x.id==a.dataset.id); t.st='graded'; t.grade='5'; render(); toast('Baho qo’yildi, o’quvchiga xabar ketdi'); }
+});
+
+document.addEventListener('submit', e=>{
+  e.preventDefault();
+  if(e.target.id==='quiz'){
+    const ans = S.quiz.map((q,i)=>{const el=e.target.querySelector(`input[name="q${i}"]:checked`);return el?+el.value:-1});
+    if(ans.includes(-1)){ toast('Hamma savolga javob bering'); return; }
+    const score = ans.filter((x,i)=>x===S.quiz[i].a).length;
+    S.quizDone={ans,score};
+    if(score<3) S.tasks.unshift({id:Date.now(),n:`Namuna test: ${3-score} ta xato ustida ishlash`,g:'2-guruh',due:'Ertaga',st:'given'});
+    render(); toast(`Natija: ${score} / 3`);
+  }
+  if(e.target.id==='sendf'){
+    const i=$('#msg'); const t=i.value.trim(); if(!t) return;
+    S.chats[S.selChat].m.push({w:'Siz',t,me:1}); render(); $('#msg').focus();
+  }
+  if(e.target.id==='taskf'){
+    const n=$('#tn').value.trim(); if(!n) return;
+    S.tasks.unshift({id:Date.now(),n,g:$('#tg').value,due:$('#td').value,st:'given'}); render(); toast('Vazifa guruhga yuborildi');
+  }
+});
+render();
+</script>
+
+</html>
