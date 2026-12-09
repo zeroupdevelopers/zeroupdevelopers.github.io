@@ -2,42 +2,99 @@
 <html lang="uz">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Gamer Hub — 1v1 duel, har hafta UC va olmos</title>
-<meta name="description" content="Gamer Hub: shaxmat, shashka, matematika va 2048 bo'yicha 1v1 duel. Yut, reytingda ko'taril. Google Play'da bepul.">
-<meta property="og:title" content="Gamer Hub — 1v1 duel">
-<meta property="og:description" content="Duelda yut, reytingda ko'taril. Google Play'da bepul.">
-<meta property="og:image" content="https://zeroup.uz/gamerhub/test/gamerhub.png">
-<meta name="theme-color" content="#0b0b0c">
-<link rel="icon" href="test/gamerhub.png">
+<meta name="description" content="Gamer Hub: shaxmat, shashka, matematika va 2048 bo'yicha 1v1 onlayn duel. Yut, reytingda ko'taril, haftaning TOP o'rinlariga UC yoki olmos. Google Play'da bepul.">
+<meta property="og:title" content="Gamer Hub — 1v1 duel arenasi">
+<meta property="og:description" content="Duelda yut, reytingda ko'taril. Har hafta UC va olmos. Google Play'da bepul.">
+<meta property="og:image" content="https://zeroup.uz/gamerhub/logo.png">
+<meta name="theme-color" content="#141210">
+<link rel="icon" href="favicon.png">
+<link rel="preload" href="logo.webp" as="image">
 <style>
-  :root { --bg:#0b0b0c; --text:#f4f1ec; --muted:#a39d95; --accent:#ff5a1f; --lip:#b23a0e; }
-  * { box-sizing: border-box; }
-  body { margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center;
-    background: radial-gradient(circle at 50% 0%, #3a1406 0%, var(--bg) 62%); color:var(--text);
-    font: 600 17px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-  main { width:100%; max-width:440px; padding:32px 16px; text-align:center; }
-  img { width:112px; height:112px; border-radius:26px; box-shadow:0 10px 40px rgba(255,90,31,.4); }
-  h1 { font-size:30px; margin:18px 0 6px; letter-spacing:.5px; text-transform:uppercase; }
-  p { color:var(--muted); margin:0 0 6px; }
-  .games { font-size:15px; color:var(--text); margin:14px 0 22px; }
-  .btn { display:block; width:100%; padding:18px; border-radius:16px; background:var(--accent);
-    box-shadow:0 5px 0 var(--lip); color:#fff; text-decoration:none; font-size:20px; font-weight:800; }
-  .btn:active { transform:translateY(3px); box-shadow:0 2px 0 var(--lip); }
-  .alt { display:inline-block; margin-top:18px; color:var(--accent); font-size:15px; }
-  small { display:block; margin-top:22px; color:var(--muted); font-size:13px; }
+  @font-face { font-family:"Anton"; src:url("anton.ttf") format("truetype"); font-display:swap; }
+  :root { --bg:#141210; --ink:#f0e8dc; --muted:#9d958a; --fire:#ff5a1f; --lip:#a8380c; --gold:#ffc83a; --line:rgba(240,232,220,.08); }
+  * { box-sizing:border-box; margin:0; }
+  html,body { height:100%; }
+  body { min-height:100vh; display:flex; align-items:center; justify-content:center; overflow-x:hidden;
+    background:var(--bg); color:var(--ink);
+    font:600 16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; -webkit-tap-highlight-color:transparent; }
+  /* fon: olov nur, nuqtali to'r, don */
+  body::before { content:""; position:fixed; inset:-20%; z-index:-2;
+    background:
+      radial-gradient(42% 32% at 50% 22%, rgba(255,90,31,.38), transparent 70%),
+      radial-gradient(30% 25% at 85% 95%, rgba(255,200,58,.10), transparent 70%),
+      radial-gradient(30% 25% at 10% 90%, rgba(255,90,31,.12), transparent 70%);
+    animation: nafas 6s ease-in-out infinite; }
+  body::after { content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
+    background-image: radial-gradient(rgba(240,232,220,.09) 1px, transparent 1.2px);
+    background-size: 14px 14px;
+    -webkit-mask-image: radial-gradient(70% 55% at 50% 30%, #000 0%, transparent 80%);
+            mask-image: radial-gradient(70% 55% at 50% 30%, #000 0%, transparent 80%); }
+  @keyframes nafas { 0%,100% { opacity:.85; transform:scale(1); } 50% { opacity:1; transform:scale(1.06); } }
+
+  main { width:100%; max-width:420px; padding:40px 20px calc(28px + env(safe-area-inset-bottom)); text-align:center; }
+
+  .muhr { position:relative; width:184px; height:184px; margin:0 auto 22px; }
+  .muhr::before { content:""; position:absolute; inset:-14px; border-radius:50%;
+    background: conic-gradient(from 0deg, transparent 0 62%, rgba(255,90,31,.0) 62%, var(--fire) 80%, var(--gold) 86%, transparent 92%);
+    -webkit-mask: radial-gradient(circle, transparent 64%, #000 65.5%, #000 68%, transparent 69.5%);
+            mask: radial-gradient(circle, transparent 64%, #000 65.5%, #000 68%, transparent 69.5%);
+    animation: aylan 3.2s linear infinite; }
+  .muhr img { position:relative; width:100%; height:100%; border-radius:50%; display:block;
+    filter: drop-shadow(0 0 28px rgba(255,90,31,.55)); animation: kir .9s cubic-bezier(.2,1.4,.4,1) both; }
+  @keyframes aylan { to { transform:rotate(360deg); } }
+  @keyframes kir { from { transform:scale(.6) rotate(-25deg); opacity:0; } to { transform:none; opacity:1; } }
+
+  .yorliq { display:inline-block; font:700 12px/1 ui-monospace,Consolas,monospace; letter-spacing:.18em; text-transform:uppercase;
+    color:var(--gold); border:1px solid rgba(255,200,58,.35); padding:7px 10px; border-radius:999px; margin-bottom:14px; }
+  h1 { font:400 54px/0.95 "Anton",Impact,sans-serif; letter-spacing:.02em; text-transform:uppercase; }
+  h1 em { font-style:normal; color:var(--fire); }
+  .lead { color:var(--muted); margin:12px auto 22px; max-width:320px; }
+  .lead b { color:var(--ink); }
+
+  .oyinlar { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-bottom:22px; }
+  .oyinlar div { border:1px solid var(--line); background:rgba(240,232,220,.03); border-radius:14px; padding:12px 4px 10px;
+    font-size:12px; color:var(--muted); }
+  .oyinlar span { display:block; font-size:22px; line-height:1.1; margin-bottom:4px; color:var(--ink); }
+
+  .btn { position:relative; display:flex; align-items:center; justify-content:center; gap:10px; width:100%; padding:19px 18px;
+    border-radius:16px; background:var(--fire); color:#fff; text-decoration:none;
+    font:400 22px/1 "Anton",Impact,sans-serif; letter-spacing:.06em; text-transform:uppercase;
+    box-shadow:0 5px 0 var(--lip), 0 14px 40px rgba(255,90,31,.45); overflow:hidden; transition:transform .08s; }
+  .btn::after { content:""; position:absolute; top:0; left:-60%; width:40%; height:100%;
+    background:linear-gradient(100deg, transparent, rgba(255,255,255,.35), transparent); transform:skewX(-20deg);
+    animation: yalt 2.6s ease-in-out infinite 1s; }
+  .btn:active { transform:translateY(4px); box-shadow:0 1px 0 var(--lip), 0 8px 24px rgba(255,90,31,.4); }
+  .btn svg { width:22px; height:22px; flex:none; }
+  @keyframes yalt { 0% { left:-60%; } 55%,100% { left:130%; } }
+
+  .alt { display:inline-block; margin-top:16px; color:var(--ink); opacity:.8; font-size:14px; text-decoration:underline; text-underline-offset:3px; }
+  small { display:block; margin-top:20px; color:var(--muted); font-size:12.5px; line-height:1.45; }
+  .tag { margin-top:26px; font:700 11px/1 ui-monospace,Consolas,monospace; letter-spacing:.2em; color:rgba(240,232,220,.35); }
+
+  @media (prefers-reduced-motion: reduce) { *,*::before,*::after { animation:none !important; } }
 </style>
 </head>
 <body>
 <main>
-  <img src="test/gamerhub.png" alt="Gamer Hub">
-  <h1>Gamer Hub</h1>
-  <p>1v1 duel: yut va reytingda ko'taril</p>
-  <p>Haftaning TOP o'rinlariga UC yoki olmos</p>
-  <div class="games">♟ Shaxmat · ⛀ Shashka · ➗ Matematika · 2048</div>
-  <a class="btn" id="play" href="https://play.google.com/store/apps/details?id=uz.gamerhub.app">▶ Google Play'dan yuklab olish</a>
+  <div class="muhr"><img src="logo.webp" alt="Gamer Hub" width="184" height="184"></div>
+  <div class="yorliq">★ Har hafta UC va olmos</div>
+  <h1>Gamer <em>Hub</em></h1>
+  <p class="lead"><b>1v1 onlayn duel.</b> Yut, ochko yig' va haftaning TOP o'rinlariga chiq.</p>
+  <div class="oyinlar">
+    <div><span>♞</span>Shaxmat</div>
+    <div><span>⛁</span>Shashka</div>
+    <div><span>÷</span>Matematika</div>
+    <div><span>⧉</span>2048</div>
+  </div>
+  <a class="btn" id="play" href="https://play.google.com/store/apps/details?id=uz.gamerhub.app">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 2.8v18.4c0 .6.7 1 1.2.7L21 12.7c.5-.3.5-1.1 0-1.4L5.2 2.1C4.7 1.8 4 2.2 4 2.8z"/></svg>
+    Google Play'dan yuklash
+  </a>
   <a class="alt" id="web" href="https://play.google.com/store/apps/details?id=uz.gamerhub.app" target="_blank" rel="noopener">Ochilmasa, shu yerni bosing</a>
   <small>Instagram ichida ochilmasa: yuqoridagi ⋮ belgisini bosib "Brauzerda ochish"ni tanlang.</small>
+  <div class="tag">BEPUL · ANDROID</div>
 </main>
 <script>
   var id = "uz.gamerhub.app";
@@ -49,7 +106,7 @@
     // Play Market ilovasini to'g'ridan-to'g'ri ochadi, bo'lmasa veb sahifaga qaytadi
     var intent = "intent://details?id=" + id + "&referrer=" + ref + "#Intent;scheme=market;package=com.android.vending;S.browser_fallback_url=" + encodeURIComponent(web) + ";end";
     document.getElementById("play").href = intent;
-    setTimeout(function () { location.href = intent; }, 400);
+    setTimeout(function () { location.href = intent; }, 700);
   } else {
     document.getElementById("play").href = web;
   }
