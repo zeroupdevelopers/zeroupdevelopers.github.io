@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gamer Hub — 1v1 duel, har hafta UC va olmos</title>
+<meta name="description" content="Gamer Hub: shaxmat, shashka, matematika va 2048 bo'yicha 1v1 duel. Yut, reytingda ko'taril. Google Play'da bepul.">
+<meta property="og:title" content="Gamer Hub — 1v1 duel">
+<meta property="og:description" content="Duelda yut, reytingda ko'taril. Google Play'da bepul.">
+<meta property="og:image" content="https://zeroup.uz/gamerhub/test/gamerhub.png">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="icon" href="test/gamerhub.png">
+<style>
+  :root { --bg:#0b0b0c; --text:#f4f1ec; --muted:#a39d95; --accent:#ff5a1f; --lip:#b23a0e; }
+  * { box-sizing: border-box; }
+  body { margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center;
+    background: radial-gradient(circle at 50% 0%, #3a1406 0%, var(--bg) 62%); color:var(--text);
+    font: 600 17px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { width:100%; max-width:440px; padding:32px 16px; text-align:center; }
+  img { width:112px; height:112px; border-radius:26px; box-shadow:0 10px 40px rgba(255,90,31,.4); }
+  h1 { font-size:30px; margin:18px 0 6px; letter-spacing:.5px; text-transform:uppercase; }
+  p { color:var(--muted); margin:0 0 6px; }
+  .games { font-size:15px; color:var(--text); margin:14px 0 22px; }
+  .btn { display:block; width:100%; padding:18px; border-radius:16px; background:var(--accent);
+    box-shadow:0 5px 0 var(--lip); color:#fff; text-decoration:none; font-size:20px; font-weight:800; }
+  .btn:active { transform:translateY(3px); box-shadow:0 2px 0 var(--lip); }
+  .alt { display:inline-block; margin-top:18px; color:var(--accent); font-size:15px; }
+  small { display:block; margin-top:22px; color:var(--muted); font-size:13px; }
+</style>
+</head>
+<body>
+<main>
+  <img src="test/gamerhub.png" alt="Gamer Hub">
+  <h1>Gamer Hub</h1>
+  <p>1v1 duel: yut va reytingda ko'taril</p>
+  <p>Haftaning TOP o'rinlariga UC yoki olmos</p>
+  <div class="games">♟ Shaxmat · ⛀ Shashka · ➗ Matematika · 2048</div>
+  <a class="btn" id="play" href="https://play.google.com/store/apps/details?id=uz.gamerhub.app">▶ Google Play'dan yuklab olish</a>
+  <a class="alt" id="web" href="https://play.google.com/store/apps/details?id=uz.gamerhub.app" target="_blank" rel="noopener">Ochilmasa, shu yerni bosing</a>
+  <small>Instagram ichida ochilmasa: yuqoridagi ⋮ belgisini bosib "Brauzerda ochish"ni tanlang.</small>
+</main>
+<script>
+  var id = "uz.gamerhub.app";
+  var ref = "utm_source%3Dinstagram%26utm_medium%3Dbio%26utm_campaign%3Dreels";
+  var web = "https://play.google.com/store/apps/details?id=" + id + "&referrer=" + ref;
+  document.getElementById("web").href = web;
+  var ua = navigator.userAgent || "";
+  if (/Android/i.test(ua)) {
+    // Play Market ilovasini to'g'ridan-to'g'ri ochadi, bo'lmasa veb sahifaga qaytadi
+    var intent = "intent://details?id=" + id + "&referrer=" + ref + "#Intent;scheme=market;package=com.android.vending;S.browser_fallback_url=" + encodeURIComponent(web) + ";end";
+    document.getElementById("play").href = intent;
+    setTimeout(function () { location.href = intent; }, 400);
+  } else {
+    document.getElementById("play").href = web;
+  }
+</script>
+</body>
+</html>
